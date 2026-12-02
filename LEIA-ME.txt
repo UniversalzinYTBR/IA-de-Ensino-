@@ -1,0 +1,15 @@
+Arquivos modificados (caminhos relativos a raiz do PojavLauncher-dahlia):
+
+app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/BaseLauncherActivity.java   -> removido bloqueio: baixar versao nao exige mais login
+app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/PojavLoginActivity.java     -> checkbox Ely.by, login e refresh de conta Ely.by
+app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/value/MinecraftAccount.java -> campo isElyBy + skin do skinsystem.ely.by
+app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/authenticator/mojang/LoginTask.java
+app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/authenticator/mojang/RefreshTokenTask.java
+app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/authenticator/mojang/InvalidateTokenTask.java
+app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/authenticator/mojang/yggdrasil/YggdrasilAuthenticator.java -> servidor authserver.ely.by
+app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/utils/JREUtils.java        -> -javaagent do authlib-injector p/ contas Ely.by
+app_pojavlauncher/src/main/res/layout/activity_pojav_login.xml                  -> checkbox "Ely.by"
+app_pojavlauncher/src/main/res/values/strings.xml                               -> string login_elyby
+
+OPCIONAL: coloque authlib-injector.jar em app_pojavlauncher/src/main/assets/ para entrar em servidores protegidos pelo Ely.by.
+Com 2FA no Ely.by, use "senha:codigo" no campo de senha.
