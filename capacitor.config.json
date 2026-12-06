@@ -1,8 +1,0 @@
-{
- "appId": "com.alora.languageteacher",
- "appName": "AI Language Teacher",
- "webDir": "www",
- "server": {
-  "androidScheme": "https"
- }
-}
