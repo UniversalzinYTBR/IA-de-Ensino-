@@ -1,0 +1,657 @@
+{
+ "en-US": [
+  {
+   "id": "en-ordem",
+   "titulo": "Ordem das palavras",
+   "nivel": "A1",
+   "explicacao": "Na frase afirmativa em inglês a ordem é Sujeito + Verbo + Complemento (SVO). Adjetivos vêm antes do substantivo e advérbios de frequência (always, often) ficam antes do verbo principal.",
+   "exemplos": [
+    {
+     "o": "She reads a book.",
+     "t": "Ela lê um livro."
+    },
+    {
+     "o": "I often drink water.",
+     "t": "Eu frequentemente bebo água."
+    }
+   ],
+   "exercicios": [
+    {
+     "tipo": "mc",
+     "pergunta": "Qual frase está na ordem correta?",
+     "opcoes": [
+      "Reads she a book.",
+      "She reads a book.",
+      "A book reads she."
+     ],
+     "correta": "She reads a book.",
+     "explicacao": "Em inglês o sujeito vem antes do verbo: She (S) reads (V) a book (O)."
+    },
+    {
+     "tipo": "fill",
+     "pergunta": "I ___ drink water. (frequentemente)",
+     "respostas": [
+      "often"
+     ],
+     "explicacao": "Advérbios de frequência ficam antes do verbo principal: I often drink."
+    }
+   ]
+  },
+  {
+   "id": "en-present",
+   "titulo": "Presente simples (3ª pessoa)",
+   "nivel": "A1",
+   "explicacao": "No presente simples, he/she/it recebem -s no verbo (works). Verbos em -s, -sh, -ch, -x, -o recebem -es (watches, goes); consoante + y vira -ies (studies). Em perguntas e negativas usa-se do/does e o verbo volta à forma base.",
+   "exemplos": [
+    {
+     "o": "He works here.",
+     "t": "Ele trabalha aqui."
+    },
+    {
+     "o": "Does she work here?",
+     "t": "Ela trabalha aqui?"
+    }
+   ],
+   "exercicios": [
+    {
+     "tipo": "mc",
+     "pergunta": "Complete: She ___ to school.",
+     "opcoes": [
+      "go",
+      "goes",
+      "going"
+     ],
+     "correta": "goes",
+     "explicacao": "Com she, verbos em -o recebem -es: goes."
+    },
+    {
+     "tipo": "fill",
+     "pergunta": "He ___ (study) English.",
+     "respostas": [
+      "studies"
+     ],
+     "explicacao": "Consoante + y: troca y por -ies."
+    }
+   ]
+  },
+  {
+   "id": "en-usuk",
+   "titulo": "Inglês americano x britânico",
+   "nivel": "A2",
+   "explicacao": "Há diferenças de vocabulário (apartment/flat, elevator/lift, truck/lorry, vacation/holiday, fall/autumn), de grafia (color/colour, center/centre) e de pronúncia (o /r/ final é pronunciado no americano; no britânico padrão costuma ser mudo). Ambos são corretos; escolha uma variante e mantenha a coerência.",
+   "exemplos": [
+    {
+     "o": "I live in an apartment.",
+     "t": "Eu moro em um apartamento (EUA)."
+    },
+    {
+     "o": "I live in a flat.",
+     "t": "Eu moro em um apartamento (Reino Unido)."
+    }
+   ],
+   "exercicios": [
+    {
+     "tipo": "mc",
+     "pergunta": "Qual palavra é britânica para 'elevador'?",
+     "opcoes": [
+      "elevator",
+      "lift",
+      "truck"
+     ],
+     "correta": "lift",
+     "explicacao": "Lift é o britânico; elevator é o americano."
+    },
+    {
+     "tipo": "mc",
+     "pergunta": "Qual grafia é britânica?",
+     "opcoes": [
+      "color",
+      "colour"
+     ],
+     "correta": "colour",
+     "explicacao": "Britânico mantém o -our."
+    }
+   ]
+  }
+ ],
+ "es": [
+  {
+   "id": "es-serestar",
+   "titulo": "Ser e estar",
+   "nivel": "A1",
+   "explicacao": "SER expressa identidade, profissão, origem, características e hora (Ella es profesora; Soy de Brasil). ESTAR expressa lugar, estados temporários e ações em andamento (Está cansada; Estoy en casa; Está comiendo).",
+   "exemplos": [
+    {
+     "o": "Él es médico.",
+     "t": "Ele é médico."
+    },
+    {
+     "o": "Él está cansado.",
+     "t": "Ele está cansado."
+    }
+   ],
+   "exercicios": [
+    {
+     "tipo": "mc",
+     "pergunta": "Complete: Mi hermana ___ profesora.",
+     "opcoes": [
+      "es",
+      "está"
+     ],
+     "correta": "es",
+     "explicacao": "Profissão → ser."
+    },
+    {
+     "tipo": "mc",
+     "pergunta": "Complete: Hoy ___ en casa.",
+     "opcoes": [
+      "soy",
+      "estoy"
+     ],
+     "correta": "estoy",
+     "explicacao": "Lugar → estar."
+    }
+   ]
+  },
+  {
+   "id": "es-quecual",
+   "titulo": "Qué, cuál e que",
+   "nivel": "A2",
+   "explicacao": "QUÉ (com acento) pergunta pela natureza/definição ou vem antes de substantivo (¿Qué es esto? ¿Qué libro?). CUÁL pede escolha entre opções conhecidas (¿Cuál prefieres?). Antes de substantivo, a norma culta prefere 'qué'. QUE sem acento é conjunção ou pronome relativo (Creo que sí; el libro que leo).",
+   "exemplos": [
+    {
+     "o": "¿Qué es esto?",
+     "t": "O que é isto?"
+    },
+    {
+     "o": "¿Cuál es tu color favorito?",
+     "t": "Qual é a sua cor favorita?"
+    }
+   ],
+   "exercicios": [
+    {
+     "tipo": "mc",
+     "pergunta": "Complete: ¿___ prefieres, el rojo o el azul?",
+     "opcoes": [
+      "Qué",
+      "Cuál"
+     ],
+     "correta": "Cuál",
+     "explicacao": "Há opções definidas: cuál."
+    },
+    {
+     "tipo": "fill",
+     "pergunta": "Creo ___ tienes razón. (sem acento)",
+     "respostas": [
+      "que"
+     ],
+     "explicacao": "Conjunção: 'que' sem acento."
+    }
+   ]
+  },
+  {
+   "id": "es-cualquier",
+   "titulo": "Cualquier e cualquiera",
+   "nivel": "B1",
+   "explicacao": "CUALQUIER é a forma reduzida usada antes de substantivo singular (cualquier día). CUALQUIERA vem depois do substantivo (un día cualquiera) ou sozinho como pronome (Cualquiera puede). O plural de cualquiera é cualesquiera, de uso raro.",
+   "exemplos": [
+    {
+     "o": "Puedes venir cualquier día.",
+     "t": "Você pode vir qualquer dia."
+    },
+    {
+     "o": "Cualquiera puede aprender.",
+     "t": "Qualquer um pode aprender."
+    }
+   ],
+   "exercicios": [
+    {
+     "tipo": "mc",
+     "pergunta": "Complete: Elige ___ libro.",
+     "opcoes": [
+      "cualquier",
+      "cualquiera"
+     ],
+     "correta": "cualquier",
+     "explicacao": "Antes do substantivo: cualquier."
+    },
+    {
+     "tipo": "mc",
+     "pergunta": "Complete: ___ puede hacerlo.",
+     "opcoes": [
+      "Cualquier",
+      "Cualquiera"
+     ],
+     "correta": "Cualquiera",
+     "explicacao": "Sozinho como pronome: cualquiera."
+    }
+   ]
+  },
+  {
+   "id": "es-ye",
+   "titulo": "Mudança de Y para E",
+   "nivel": "A2",
+   "explicacao": "A conjunção 'y' vira 'e' antes de palavras que começam com o som /i/ (i- ou hi-): padres e hijos, Juan e Isabel. Exceção: antes de ditongo /ie/ (hie-, hia-) o 'y' permanece: cobre y hierro, agua y hielo. Em início de pergunta também se mantém: ¿Y Inés?",
+   "exemplos": [
+    {
+     "o": "Padres e hijos viven aquí.",
+     "t": "Pais e filhos moram aqui."
+    },
+    {
+     "o": "Cobre y hierro son metales.",
+     "t": "Cobre e ferro são metais."
+    }
+   ],
+   "exercicios": [
+    {
+     "tipo": "fill",
+     "pergunta": "Madre ___ hija (e / y)",
+     "respostas": [
+      "e"
+     ],
+     "explicacao": "Hija começa com som /i/: usa-se e."
+    },
+    {
+     "tipo": "fill",
+     "pergunta": "Agua ___ hielo (e / y)",
+     "respostas": [
+      "y"
+     ],
+     "explicacao": "Hielo começa com ditongo /ie/: mantém y."
+    }
+   ]
+  },
+  {
+   "id": "es-genero",
+   "titulo": "Gênero, número e artigos",
+   "nivel": "A1",
+   "explicacao": "Substantivos em -o costumam ser masculinos e em -a femininos (el libro, la casa); plural: +s após vogal, +es após consoante (libros, ciudades). Artigos: el/la/los/las (definidos), un/una/unos/unas (indefinidos). Substantivos femininos que começam com /a/ tônico usam 'el' no singular: el agua fría.",
+   "exemplos": [
+    {
+     "o": "El libro es grande.",
+     "t": "O livro é grande."
+    },
+    {
+     "o": "El agua está fría.",
+     "t": "A água está fria."
+    }
+   ],
+   "exercicios": [
+    {
+     "tipo": "mc",
+     "pergunta": "Qual está correto?",
+     "opcoes": [
+      "la libro",
+      "el libro"
+     ],
+     "correta": "el libro",
+     "explicacao": "Libro é masculino."
+    },
+    {
+     "tipo": "mc",
+     "pergunta": "Qual está correto?",
+     "opcoes": [
+      "el agua fría",
+      "la agua fría"
+     ],
+     "correta": "el agua fría",
+     "explicacao": "Agua começa com /a/ tônico: usa 'el', mas segue feminina (fría)."
+    }
+   ]
+  }
+ ],
+ "it": [
+  {
+   "id": "it-artigos",
+   "titulo": "Artigos definidos",
+   "nivel": "A1",
+   "explicacao": "Masculino: il (maioria das consoantes: il libro), lo (s+consoante, z, gn, ps, x, y: lo studente), l' (vogal: l'amico). Feminino: la (la casa), l' (vogal: l'amica). Plural: i (il → i), gli (lo/l' → gli), le (la → le).",
+   "exemplos": [
+    {
+     "o": "Il libro è grande.",
+     "t": "O livro é grande."
+    },
+    {
+     "o": "Lo studente legge.",
+     "t": "O estudante lê."
+    }
+   ],
+   "exercicios": [
+    {
+     "tipo": "mc",
+     "pergunta": "Qual artigo? ___ studente",
+     "opcoes": [
+      "il",
+      "lo"
+     ],
+     "correta": "lo",
+     "explicacao": "Antes de s+consoante usa-se lo."
+    },
+    {
+     "tipo": "mc",
+     "pergunta": "Qual artigo? ___ casa",
+     "opcoes": [
+      "la",
+      "il"
+     ],
+     "correta": "la",
+     "explicacao": "Casa é feminino."
+    }
+   ]
+  },
+  {
+   "id": "it-genero",
+   "titulo": "Gênero e número",
+   "nivel": "A1",
+   "explicacao": "Singular → plural: -o → -i (libro → libri), -a → -e (casa → case), -e → -i (nome → nomi). Substantivos em -e podem ser masculinos ou femininos: é preciso aprender cada um.",
+   "exemplos": [
+    {
+     "o": "un libro, due libri",
+     "t": "um livro, dois livros"
+    },
+    {
+     "o": "una casa, due case",
+     "t": "uma casa, duas casas"
+    }
+   ],
+   "exercicios": [
+    {
+     "tipo": "mc",
+     "pergunta": "Plural de 'casa':",
+     "opcoes": [
+      "casi",
+      "case"
+     ],
+     "correta": "case",
+     "explicacao": "-a muda para -e."
+    },
+    {
+     "tipo": "mc",
+     "pergunta": "Plural de 'libro':",
+     "opcoes": [
+      "libri",
+      "libre"
+     ],
+     "correta": "libri",
+     "explicacao": "-o muda para -i."
+    }
+   ]
+  }
+ ],
+ "ja": [
+  {
+   "id": "ja-hiragana",
+   "titulo": "Hiragana: primeiras linhas",
+   "nivel": "A1",
+   "explicacao": "O hiragana é um silabário: cada símbolo é uma sílaba. Vogais: あ(a) い(i) う(u) え(e) お(o). Linha K: か(ka) き(ki) く(ku) け(ke) こ(ko). Linha S: さ(sa) し(shi) す(su) せ(se) そ(so).",
+   "exemplos": [
+    {
+     "o": "あい (ai)",
+     "t": "amor"
+    },
+    {
+     "o": "さけ (sake)",
+     "t": "bebida alcoólica; saquê"
+    }
+   ],
+   "exercicios": [
+    {
+     "tipo": "mc",
+     "pergunta": "Como se lê か?",
+     "opcoes": [
+      "ka",
+      "sa",
+      "ko"
+     ],
+     "correta": "ka",
+     "explicacao": "か é a sílaba 'ka'."
+    },
+    {
+     "tipo": "mc",
+     "pergunta": "Como se lê し?",
+     "opcoes": [
+      "shi",
+      "ki",
+      "su"
+     ],
+     "correta": "shi",
+     "explicacao": "し lê-se 'shi'."
+    }
+   ]
+  },
+  {
+   "id": "ja-particulas",
+   "titulo": "Partículas は, を, が",
+   "nivel": "A1",
+   "explicacao": "As partículas marcam a função das palavras. は (lê-se 'wa') marca o tema; を (lê-se 'o') marca o objeto direto; が marca o sujeito. A ordem básica é Sujeito–Objeto–Verbo, com o verbo no fim: 私は水を飲みます (Eu bebo água).",
+   "exemplos": [
+    {
+     "o": "私は学生です。",
+     "t": "Eu sou estudante."
+    },
+    {
+     "o": "水を飲みます。",
+     "t": "Bebo água."
+    }
+   ],
+   "exercicios": [
+    {
+     "tipo": "mc",
+     "pergunta": "Complete: 水___飲みます。",
+     "opcoes": [
+      "を",
+      "は",
+      "の"
+     ],
+     "correta": "を",
+     "explicacao": "を marca o objeto direto (água)."
+    },
+    {
+     "tipo": "mc",
+     "pergunta": "Qual a ordem básica da frase japonesa?",
+     "opcoes": [
+      "SVO",
+      "SOV"
+     ],
+     "correta": "SOV",
+     "explicacao": "O verbo vem no final."
+    }
+   ]
+  }
+ ],
+ "ko": [
+  {
+   "id": "ko-hangul",
+   "titulo": "Hangul: primeiras letras",
+   "nivel": "A1",
+   "explicacao": "O hangul agrupa letras em blocos silábicos. Vogais: ㅏ(a) ㅓ(eo) ㅗ(o) ㅜ(u) ㅡ(eu) ㅣ(i). Consoantes: ㄱ(g/k) ㄴ(n) ㄷ(d/t) ㄹ(r/l) ㅁ(m) ㅂ(b/p) ㅅ(s) ㅈ(j). ㅇ é mudo no início da sílaba e soa 'ng' no final: 가 = ga, 나 = na.",
+   "exemplos": [
+    {
+     "o": "가 (ga)",
+     "t": "ir (radical)"
+    },
+    {
+     "o": "나 (na)",
+     "t": "eu (informal)"
+    }
+   ],
+   "exercicios": [
+    {
+     "tipo": "mc",
+     "pergunta": "Como se lê 나?",
+     "opcoes": [
+      "na",
+      "ga",
+      "ma"
+     ],
+     "correta": "na",
+     "explicacao": "ㄴ + ㅏ = na."
+    },
+    {
+     "tipo": "mc",
+     "pergunta": "Qual letra é a vogal 'i'?",
+     "opcoes": [
+      "ㅣ",
+      "ㅏ",
+      "ㅗ"
+     ],
+     "correta": "ㅣ",
+     "explicacao": "ㅣ = i."
+    }
+   ]
+  },
+  {
+   "id": "ko-particulas",
+   "titulo": "Partículas 은/는 e 이/가",
+   "nivel": "A1",
+   "explicacao": "은/는 marcam o tema: 은 depois de consoante final, 는 depois de vogal (저는, 이름은). 이/가 marcam o sujeito: 이 depois de consoante, 가 depois de vogal. 을/를 marcam o objeto (을 após consoante, 를 após vogal). A ordem é Sujeito–Objeto–Verbo.",
+   "exemplos": [
+    {
+     "o": "저는 학생이에요.",
+     "t": "Eu sou estudante."
+    },
+    {
+     "o": "책을 읽어요.",
+     "t": "Leio um livro."
+    }
+   ],
+   "exercicios": [
+    {
+     "tipo": "mc",
+     "pergunta": "Complete: 저___ 학생이에요.",
+     "opcoes": [
+      "는",
+      "은"
+     ],
+     "correta": "는",
+     "explicacao": "저 termina em vogal: 는."
+    },
+    {
+     "tipo": "mc",
+     "pergunta": "Complete: 책___ 읽어요.",
+     "opcoes": [
+      "를",
+      "을"
+     ],
+     "correta": "을",
+     "explicacao": "책 termina em consoante (ㄱ): 을."
+    }
+   ]
+  }
+ ],
+ "en-GB": [
+  {
+   "id": "en-ordem",
+   "titulo": "Ordem das palavras",
+   "nivel": "A1",
+   "explicacao": "Na frase afirmativa em inglês a ordem é Sujeito + Verbo + Complemento (SVO). Adjetivos vêm antes do substantivo e advérbios de frequência (always, often) ficam antes do verbo principal.",
+   "exemplos": [
+    {
+     "o": "She reads a book.",
+     "t": "Ela lê um livro."
+    },
+    {
+     "o": "I often drink water.",
+     "t": "Eu frequentemente bebo água."
+    }
+   ],
+   "exercicios": [
+    {
+     "tipo": "mc",
+     "pergunta": "Qual frase está na ordem correta?",
+     "opcoes": [
+      "Reads she a book.",
+      "She reads a book.",
+      "A book reads she."
+     ],
+     "correta": "She reads a book.",
+     "explicacao": "Em inglês o sujeito vem antes do verbo: She (S) reads (V) a book (O)."
+    },
+    {
+     "tipo": "fill",
+     "pergunta": "I ___ drink water. (frequentemente)",
+     "respostas": [
+      "often"
+     ],
+     "explicacao": "Advérbios de frequência ficam antes do verbo principal: I often drink."
+    }
+   ]
+  },
+  {
+   "id": "en-present",
+   "titulo": "Presente simples (3ª pessoa)",
+   "nivel": "A1",
+   "explicacao": "No presente simples, he/she/it recebem -s no verbo (works). Verbos em -s, -sh, -ch, -x, -o recebem -es (watches, goes); consoante + y vira -ies (studies). Em perguntas e negativas usa-se do/does e o verbo volta à forma base.",
+   "exemplos": [
+    {
+     "o": "He works here.",
+     "t": "Ele trabalha aqui."
+    },
+    {
+     "o": "Does she work here?",
+     "t": "Ela trabalha aqui?"
+    }
+   ],
+   "exercicios": [
+    {
+     "tipo": "mc",
+     "pergunta": "Complete: She ___ to school.",
+     "opcoes": [
+      "go",
+      "goes",
+      "going"
+     ],
+     "correta": "goes",
+     "explicacao": "Com she, verbos em -o recebem -es: goes."
+    },
+    {
+     "tipo": "fill",
+     "pergunta": "He ___ (study) English.",
+     "respostas": [
+      "studies"
+     ],
+     "explicacao": "Consoante + y: troca y por -ies."
+    }
+   ]
+  },
+  {
+   "id": "en-usuk",
+   "titulo": "Inglês americano x britânico",
+   "nivel": "A2",
+   "explicacao": "Há diferenças de vocabulário (apartment/flat, elevator/lift, truck/lorry, vacation/holiday, fall/autumn), de grafia (color/colour, center/centre) e de pronúncia (o /r/ final é pronunciado no americano; no britânico padrão costuma ser mudo). Ambos são corretos; escolha uma variante e mantenha a coerência.",
+   "exemplos": [
+    {
+     "o": "I live in an apartment.",
+     "t": "Eu moro em um apartamento (EUA)."
+    },
+    {
+     "o": "I live in a flat.",
+     "t": "Eu moro em um apartamento (Reino Unido)."
+    }
+   ],
+   "exercicios": [
+    {
+     "tipo": "mc",
+     "pergunta": "Qual palavra é britânica para 'elevador'?",
+     "opcoes": [
+      "elevator",
+      "lift",
+      "truck"
+     ],
+     "correta": "lift",
+     "explicacao": "Lift é o britânico; elevator é o americano."
+    },
+    {
+     "tipo": "mc",
+     "pergunta": "Qual grafia é britânica?",
+     "opcoes": [
+      "color",
+      "colour"
+     ],
+     "correta": "colour",
+     "explicacao": "Britânico mantém o -our."
+    }
+   ]
+  }
+ ]
+}

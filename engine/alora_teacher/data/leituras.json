@@ -1,0 +1,194 @@
+{
+ "en-US": [
+  {
+   "id": "lei-en-1",
+   "nivel": "A1",
+   "titulo": "My day",
+   "texto": "I get up at seven. I eat bread and drink milk. Then I go to school by bus. School starts at eight.",
+   "perguntas": [
+    {
+     "tipo": "mc",
+     "pergunta": "What time does the person get up?",
+     "opcoes": [
+      "At six",
+      "At seven",
+      "At eight"
+     ],
+     "correta": "At seven",
+     "explicacao": "O texto diz: I get up at seven."
+    },
+    {
+     "tipo": "mc",
+     "pergunta": "How does the person go to school?",
+     "opcoes": [
+      "By bus",
+      "On foot",
+      "By car"
+     ],
+     "correta": "By bus",
+     "explicacao": "O texto diz: by bus."
+    }
+   ]
+  }
+ ],
+ "es": [
+  {
+   "id": "lei-es-1",
+   "nivel": "A1",
+   "titulo": "Mi familia",
+   "texto": "Mi familia es pequeña. Tengo una hermana y un hermano. Mi hermana es profesora y vive en Madrid.",
+   "perguntas": [
+    {
+     "tipo": "mc",
+     "pergunta": "¿Cuántos hermanos tiene la persona?",
+     "opcoes": [
+      "Uno",
+      "Dos",
+      "Tres"
+     ],
+     "correta": "Dos",
+     "explicacao": "Uma irmã e um irmão = dois."
+    },
+    {
+     "tipo": "mc",
+     "pergunta": "¿Dónde vive la hermana?",
+     "opcoes": [
+      "En Madrid",
+      "En Lima",
+      "En casa"
+     ],
+     "correta": "En Madrid",
+     "explicacao": "O texto diz: vive en Madrid."
+    }
+   ]
+  }
+ ],
+ "it": [
+  {
+   "id": "lei-it-1",
+   "nivel": "A1",
+   "titulo": "La mia città",
+   "texto": "La mia città è piccola ma bella. Ho una casa vicino alla scuola. Ogni giorno mangio a casa e bevo acqua.",
+   "perguntas": [
+    {
+     "tipo": "mc",
+     "pergunta": "Com'è la città?",
+     "opcoes": [
+      "Grande",
+      "Piccola ma bella",
+      "Brutta"
+     ],
+     "correta": "Piccola ma bella",
+     "explicacao": "O texto diz: piccola ma bella."
+    },
+    {
+     "tipo": "mc",
+     "pergunta": "Dove è la casa?",
+     "opcoes": [
+      "Vicino alla scuola",
+      "In centro",
+      "Al mare"
+     ],
+     "correta": "Vicino alla scuola",
+     "explicacao": "O texto diz: vicino alla scuola."
+    }
+   ]
+  }
+ ],
+ "ja": [
+  {
+   "id": "lei-ja-1",
+   "nivel": "A1",
+   "titulo": "私の一日",
+   "texto": "私は七時に起きます。水を飲みます。バスで学校へ行きます。",
+   "perguntas": [
+    {
+     "tipo": "mc",
+     "pergunta": "何時に起きますか。",
+     "opcoes": [
+      "六時",
+      "七時",
+      "八時"
+     ],
+     "correta": "七時",
+     "explicacao": "texto: 七時に起きます。"
+    },
+    {
+     "tipo": "mc",
+     "pergunta": "どうやって学校へ行きますか。",
+     "opcoes": [
+      "バス",
+      "電車",
+      "車"
+     ],
+     "correta": "バス",
+     "explicacao": "texto: バスで学校へ行きます。"
+    }
+   ]
+  }
+ ],
+ "ko": [
+  {
+   "id": "lei-ko-1",
+   "nivel": "A1",
+   "titulo": "제 하루",
+   "texto": "저는 일곱 시에 일어나요. 물을 마셔요. 버스로 학교에 가요.",
+   "perguntas": [
+    {
+     "tipo": "mc",
+     "pergunta": "몇 시에 일어나요?",
+     "opcoes": [
+      "여섯 시",
+      "일곱 시",
+      "여덟 시"
+     ],
+     "correta": "일곱 시",
+     "explicacao": "texto: 일곱 시에 일어나요."
+    },
+    {
+     "tipo": "mc",
+     "pergunta": "어떻게 학교에 가요?",
+     "opcoes": [
+      "버스",
+      "지하철",
+      "자동차"
+     ],
+     "correta": "버스",
+     "explicacao": "texto: 버스로 학교에 가요."
+    }
+   ]
+  }
+ ],
+ "en-GB": [
+  {
+   "id": "lei-en-1",
+   "nivel": "A1",
+   "titulo": "My day",
+   "texto": "I get up at seven. I eat bread and drink milk. Then I go to school by bus. School starts at eight.",
+   "perguntas": [
+    {
+     "tipo": "mc",
+     "pergunta": "What time does the person get up?",
+     "opcoes": [
+      "At six",
+      "At seven",
+      "At eight"
+     ],
+     "correta": "At seven",
+     "explicacao": "O texto diz: I get up at seven."
+    },
+    {
+     "tipo": "mc",
+     "pergunta": "How does the person go to school?",
+     "opcoes": [
+      "By bus",
+      "On foot",
+      "By car"
+     ],
+     "correta": "By bus",
+     "explicacao": "O texto diz: by bus."
+    }
+   ]
+  }
+ ]
+}

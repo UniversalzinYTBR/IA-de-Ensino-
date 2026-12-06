@@ -1,0 +1,13 @@
+{
+  "projeto": "ALORA STUDIO — Banco de Frases",
+  "versao": "1.0",
+  "totais": {
+    "ingles": 6000,
+    "espanhol": 3000,
+    "total": 9000
+  },
+  "idioma_traducao": "Português brasileiro",
+  "formato": "JSON em lotes de 500 + CSV completo",
+  "revisao_humana": false,
+  "observacao": "Conteúdo gerado automaticamente por estruturas de frases. Não foi revisado por falantes nativos; revisar antes de publicar como material didático definitivo."
+}

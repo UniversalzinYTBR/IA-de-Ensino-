@@ -1,0 +1,17 @@
+ALORA STUDIO — BANCO DE FRASES
+
+Conteúdo:
+- Inglês: 6.000 frases com tradução para português.
+- Espanhol: 3.000 frases com tradução para português.
+- Total: 9.000 registros.
+
+Organização:
+- Pastas ingles/ e espanhol/.
+- Arquivos JSON divididos em lotes de 500.
+- Um CSV completo por idioma.
+- IDs únicos por idioma.
+
+IMPORTANTE:
+As frases foram montadas automaticamente a partir de estruturas e vocabulário de estudo. Todos os registros estão marcados revisado=false. Não houve revisão por falantes nativos ou professores. Algumas combinações podem precisar de ajuste pedagógico e linguístico antes de uso definitivo.
+
+Este ZIP é um banco de frases separado. Ele ainda não foi integrado ao aplicativo AI Language Teacher.

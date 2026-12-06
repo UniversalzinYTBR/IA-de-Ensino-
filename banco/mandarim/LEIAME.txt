@@ -1,0 +1,2 @@
+Mandarim: 0 registros. Idioma adicional futuro (não substitui nenhum dos seis). Nenhuma palavra foi gerada para não inventar conteúdo.
+Para adicionar: crie tools/fontes/mandarim.psv e rode python tools/build_vocab.py.
