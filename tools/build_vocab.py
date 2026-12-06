@@ -41,6 +41,40 @@ def build():
         manifest["idiomas"][pasta] = {"idioma": nome, "total": len(rows), "arquivos": files}
     ids = [w["id"] for p in manifest["idiomas"] for f in manifest["idiomas"][p]["arquivos"] for w in json.load(open(os.path.join(ROOT, "banco", f["arquivo"]), encoding="utf-8"))["palavras"]]
     assert len(ids) == len(set(ids)), "IDs duplicados"
+
+    # Preserva e registra o banco de frases, que e independente do banco de vocabulario.
+    frases = {}
+    ids_frases = set()
+    for pasta, nome in (("ingles", "Inglês"), ("espanhol", "Espanhol")):
+        diretorio = os.path.join(ROOT, "banco", pasta)
+        arquivos = []
+        total = 0
+        if os.path.isdir(diretorio):
+            for nome_arq in sorted(os.listdir(diretorio)):
+                if not (nome_arq.startswith("frases_") and nome_arq.endswith(".json")):
+                    continue
+                caminho = os.path.join(diretorio, nome_arq)
+                with open(caminho, encoding="utf-8") as fh:
+                    dados = json.load(fh)
+                registros = dados.get("frases", [])
+                for frase in registros:
+                    obrigatorios = ("id", "frase", "traducao_pt", "nivel")
+                    if any(not frase.get(campo) for campo in obrigatorios):
+                        sys.exit(f"{pasta}/{nome_arq}: frase com campo obrigatório vazio")
+                    if frase["id"] in ids_frases:
+                        sys.exit(f"ID de frase duplicado: {frase['id']}")
+                    ids_frases.add(frase["id"])
+                total += len(registros)
+                with open(caminho, "rb") as fh:
+                    digest = hashlib.sha256(fh.read()).hexdigest()
+                arquivos.append({"arquivo": f"{pasta}/{nome_arq}", "registros": len(registros), "sha256": digest})
+        frases[pasta] = {"idioma": nome, "total": total, "arquivos": arquivos}
+    manifest["frases"] = {
+        "idioma_traducao": "Português brasileiro",
+        "revisao_humana": False,
+        "idiomas": frases,
+        "total": sum(x["total"] for x in frases.values())
+    }
     json.dump(manifest, open(os.path.join(ROOT, "banco", "manifest.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     for p, m in manifest["idiomas"].items(): print(f"{p}: {m['total']} registros")
     print("TOTAL:", len(ids))
