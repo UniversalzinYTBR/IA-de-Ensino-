@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "descricao": "Catálogo de listas de idiomas do HyNex AI. Active=true habilita a lista; false desabilita.",
+  "listas": [
+    {
+      "id": "en_A1_1000",
+      "idioma": "Inglês Britânico",
+      "codigo": "en",
+      "nivel": "A1",
+      "arquivo": "bank/linguagem/Ingles_Britanico/A1_EN_1000.json",
+      "quantidade": 1000,
+      "Active": true
+    },
+    {
+      "id": "es_A1_1000",
+      "idioma": "Espanhol",
+      "codigo": "es",
+      "nivel": "A1",
+      "arquivo": "bank/linguagem/Espanhol/A1_ES_1000.json",
+      "quantidade": 1000,
+      "Active": true
+    }
+  ]
+}

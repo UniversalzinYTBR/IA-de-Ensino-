@@ -1,0 +1,6 @@
+{
+  "appId": "com.hynex.ai",
+  "appName": "HyNex AI",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}

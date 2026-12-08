@@ -1,0 +1,17 @@
+{
+  "name": "Hyper Linguagem",
+  "version": "0.1",
+  "private": true,
+  "description": "Hyper liguagem — professor de idiomas offline (inglês britânico e espanhol)",
+  "scripts": {
+    "validar": "node scripts/validate-bank.js",
+    "test": "node tests/run-tests.js",
+    "www": "node scripts/build-www.js",
+    "check": "node scripts/validate-bank.js && node tests/run-tests.js"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  }
+}

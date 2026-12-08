@@ -1,0 +1,13 @@
+{
+  "_ajuda": "Edite esta lista para mudar os links da aba inicial. Campos: nome (texto do botão), url (https://...), icone (emoji OU caminho de imagem, ex: assets/icons/instagram.png), cor (cor do botão em #hex), destaque (true/false = brilho extra). Para adicionar outro link, copie um bloco inteiro dentro de \"links\".",
+  "titulo": "Siga-me",
+  "links": [
+    {
+      "nome": "@𝙵𝚎𝚛𝟷𝟻𝟹",
+      "url": "https://www.instagram.com/fredys.lima?dmpr=MWN6aHg2NzdzNzVkOA==",
+      "icone": "assets/icons/instagram.svg",
+      "cor": "#02e435",
+      "destaque": true
+    }
+  ]
+}

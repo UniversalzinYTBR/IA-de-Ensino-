@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100821"><meta name="description" content="HyNex AI — seu professor de idiomas offline.">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="assets/icons/icon-192.png"><link rel="stylesheet" href="style.css">
+<title>HyNex AI</title>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><span class="logo">H</span><div><b>HyNex <em>AI</em></b><small>Aprenda no seu ritmo</small></div></div><button class="icon-btn" id="settingsBtn" aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button></header>
+<main>
+<section id="home" class="page active">
+<div class="hero"><div><span class="eyebrow">SEU PROFESSOR OFFLINE</span><h1>Olá! Vamos<br><em>aprender?</em></h1><p>Pequenos passos. Novos mundos.</p></div><div class="bot" id="heroMascot" aria-hidden="true"></div></div>
+<div id="bankMsg" class="notice bankmsg" hidden></div>
+<div class="section-head"><h2>Escolha seu idioma</h2><span class="tag" id="levelTag">A1</span></div>
+<div class="language-grid">
+<button class="language-card" data-lang="en"><span class="flag" data-flag="en"></span><span><b>Inglês britânico</b><small data-langsub="en">A1 · A2</small></span><span>›</span></button>
+<button class="language-card" data-lang="es"><span class="flag" data-flag="es"></span><span><b>Espanhol</b><small data-langsub="es">A1 · A2</small></span><span>›</span></button>
+</div>
+<div class="section-head"><h2>Seu aprendizado</h2><span class="tag" id="homeDeckTag">—</span></div>
+<div class="progress-card"><div class="progress-top"><div><small id="progressLabel">Progresso do nível</small><h3 id="progressCount">0 palavras aprendidas</h3></div><strong id="progressPct">0%</strong></div><div class="bar"><i id="progressBar"></i></div><p id="progressNote">Comece uma aula para registrar seu progresso.</p><p class="goal" id="goalLine"></p></div>
+<div class="quick-grid">
+<button class="quick" data-page="lesson"><span>▶</span><b>Continuar aula</b><small>Pratique hoje</small></button>
+<button class="quick" data-page="words"><span>▤</span><b>Palavras</b><small>Seu vocabulário</small></button>
+<button class="quick" data-page="grammar"><span>文</span><b>Gramática</b><small>Regras claras</small></button>
+<button class="quick" data-page="progress"><span>▥</span><b>Progresso</b><small>Acompanhe sua evolução</small></button>
+</div>
+<div class="section-head links-head"><h2 id="linksTitle">Siga a HyNex</h2></div>
+<div id="linksBox" class="links-box" aria-label="Links"></div>
+</section>
+
+<section id="lesson" class="page"><div id="lessonBody"></div></section>
+
+<section id="words" class="page">
+<div class="page-title"><span class="eyebrow">SEU VOCABULÁRIO</span><h1>Palavras</h1><p id="wordsSub">Revise todas as palavras do seu nível.</p></div>
+<div class="filters"><button class="filter active" data-filter="en"><span class="fl" data-flag="en"></span>Inglês</button><button class="filter" data-filter="es"><span class="fl" data-flag="es"></span>Espanhol</button></div>
+<div class="filters"><button class="filter lv active" data-lv="a1">A1</button><button class="filter lv" data-lv="a2">A2</button></div>
+<input id="wordSearch" class="search" type="search" placeholder="Buscar palavra ou tradução" autocomplete="off">
+<div id="wordList" class="word-list"></div>
+<button class="primary more" id="wordMore" hidden>Mostrar mais</button>
+<p class="notice" id="wordNotice"></p>
+</section>
+
+<section id="grammar" class="page"><div id="grammarBody"></div></section>
+
+<section id="progress" class="page">
+<div class="page-title"><span class="eyebrow">SEU DESEMPENHO</span><h1>Progresso</h1><p>Uma visão da sua jornada, salva neste aparelho.</p></div>
+<div id="progressBody"></div>
+</section>
+
+<section id="settings" class="page">
+<div class="page-title menu-title"><div class="menu-mascot" id="menuMascot" aria-hidden="true"></div><div><span class="eyebrow">SEU ESPAÇO</span><h1>Menu</h1><p>Ajuste o estudo do seu jeito.</p></div></div>
+<div id="menuTop"></div>
+<div class="grammar-card"><h3>Backup do progresso</h3><p>Seu progresso fica salvo neste aparelho. Copie o código para guardar ou restaurar em outro aparelho.</p><textarea id="backupBox" class="backup" rows="3" placeholder="Código de backup"></textarea><div class="row2"><button class="primary" id="backupExport">Gerar código</button><button class="primary alt" id="backupImport">Restaurar</button></div><p class="feedback" id="backupMsg"></p></div>
+<div class="grammar-card"><h3>Apagar progresso</h3><p>Remove aulas, provas e palavras aprendidas deste aparelho.</p><button class="primary danger" id="resetBtn">Apagar tudo</button></div>
+<div class="grammar-card"><h3>Sobre o HyNex AI</h3><p>Versão 1.1 · funciona 100% offline depois de instalado.</p><p>Sem conta, sem API paga, sem anúncios e sem Premium.</p></div>
+</section>
+</main>
+<nav class="bottom-nav"><button class="nav active" data-page="home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><small>Início</small></button><button class="nav" data-page="lesson"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><small>Aula</small></button><button class="nav" data-page="words"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><small>Palavras</small></button><button class="nav" data-page="progress"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10"/><path d="M12 20V4"/><path d="M19 20v-7"/></svg><small>Progresso</small></button><button class="nav" data-page="settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg><small>Menu</small></button></nav>
+</div>
+<script src="js/engine.js"></script>
+<script src="dados/gramatica.js"></script>
+<script src="js/app.js"></script>
+</body></html>
