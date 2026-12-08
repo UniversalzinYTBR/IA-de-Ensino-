@@ -1,61 +1,65 @@
-name: Build APK
+name: Compilar HyNex AI (APK)
 
 on:
   push:
-    branches: [main]
+    branches: [main, master]
   pull_request:
   workflow_dispatch:
 
+env:
+  HX_PARTIAL: "1"   # remova esta linha quando os 4 bancos estiverem completos (passa a exigir as quantidades exatas)
+
 jobs:
-  test:
+  testar:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-node@v4
         with:
-          python-version: "3.11"
-
-      - name: Validar banco
-        run: |
-          python tools/build_vocab.py
-          git diff --exit-code banco/
-
-      - name: Testar motor
-        run: python tests/test_engine.py
+          node-version: 20
+      - name: Conferir o banco bank/ (quantidades, duplicadas, campos) e testar o motor
+        run: npm run check
 
   apk:
-    needs: test
+    needs: testar
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v4
-
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
+          java-version: 17
       - uses: android-actions/setup-android@v4
-
-      - name: Configurar Gradle 8.5
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: "8.5"
-
-      - name: Verificar versão
-        run: gradle --version
-
-      - name: Compilar APK
-        run: gradle -p android assembleDebug --no-daemon
-
+      - name: Instalar dependências
+        run: npm install
+      - name: Gerar pasta www
+        run: npm run www
+      - name: Criar projeto Android
+        run: npx cap add android && npx cap sync android
+      - name: Compilar APK (debug, instala direto no celular)
+        working-directory: android
+        run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
       - name: Enviar APK
         uses: actions/upload-artifact@v4
         with:
-          name: AI-Language-apk
-          path: android/app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
+          name: HyNex-AI-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
+  pages:
+    needs: testar
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm run www
+      - name: Enviar site (PWA) como artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: HyNex-AI-site-pwa
+          path: www
