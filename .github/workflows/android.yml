@@ -1,4 +1,4 @@
-name: Compilar HyNex AI (APK)
+name: Compilar NEX Linguagem (APK)
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 env:
-  HX_PARTIAL: "1"   # remova esta linha quando os 4 bancos estiverem completos (passa a exigir as quantidades exatas)
+  NEX_PARTIAL: "1"   # remova esta linha quando os 4 bancos estiverem completos (passa a exigir as quantidades exatas)
 
 jobs:
   testar:
@@ -45,7 +45,7 @@ jobs:
       - name: Enviar APK
         uses: actions/upload-artifact@v4
         with:
-          name: HyNex-AI-debug-apk
+          name: Nex-Zero-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
 
   pages:
@@ -61,5 +61,5 @@ jobs:
       - name: Enviar site (PWA) como artefato
         uses: actions/upload-artifact@v4
         with:
-          name: HyNex-AI-site-pwa
+          name: Nex-Linguagem-site-pwa
           path: www
