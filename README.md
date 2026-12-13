@@ -1,24 +1,25 @@
-# HyNex AI 1.2 — professor de idiomas offline
+# Nex — professor de idiomas offline
+Desenvolvido por **Nex Studio**. Inglês britânico, espanhol, francês e italiano. O aprendizado é gratuito e funciona offline depois de instalado.
 
-Inglês britânico e espanhol. Sem API paga, sem anúncios, sem Premium. PWA + APK (Capacitor).
+## O que tem
+- Aulas de 20 palavras, exercícios variados, prova final A1 (libera o A2), gramática em português.
+- **Cavaleiro Nex**: assistente desenhado em código (`js/knight.js`, SVG), com expressões de saudação, explicação, acerto, erro, comemoração e carregamento.
+- Tema ciano / branco / azul-marinho / cinza-claro (variáveis CSS em `style.css`).
+- Pontos e histórico de desempenho (guardados no aparelho).
+- Personalização: tema claro grátis; temas e molduras Premium (só estética, não mudam pontos nem ranking).
+- Perfil com foto (só no aparelho) e moldura.
+- Backup/restauração do progresso por código (também restaura o progresso da versão anterior do app).
 
 ## Banco de palavras
-`bank/Addlist.json` é o catálogo: cada item aponta para um arquivo de palavras.
-```
-{ "id": "en_A1_1000", "idioma": "Inglês Britânico", "codigo": "en", "nivel": "A1",
-  "arquivo": "bank/linguagem/Ingles_Britanico/A1_EN_1000.json", "quantidade": 1000, "Active": true }
-```
-- `Active: false` desliga a lista (some do app, sem apagar o arquivo). Sem o campo = ativa.
-- Para adicionar o A2: crie o arquivo e acrescente um item no catálogo (`"nivel": "A2"`). O app e o cache offline pegam sozinhos.
-- Se `Addlist.json` não existir, o app tenta os caminhos conhecidos (`A1_EN_1000.json`, `A1_ES_1000.json`, …).
-- Aceita o formato novo (campos dentro de `gramatica`) e o plano antigo. Plural: `plural` ou `gramatica.plural` (vazio = regra automática; `-` = sem plural).
-- **Frases-modelo ("La palabra X se usa en español", "The word X is useful…") e textos de preenchimento ("Entrada do banco original…") NÃO aparecem como exemplo/uso**: o app mostra "exemplo ainda não cadastrado".
-- `node scripts/validate-bank.js` confere tudo e grava `RELATORIO_TESTES.md`.
+`bank/Addlist.json` é o catálogo (`Active: true/false`); cada lista aponta para um arquivo em `bank/linguagem/`. Frases-modelo e textos de preenchimento nunca aparecem como exemplo. `node scripts/validate-bank.js` valida e gera `RELATORIO_TESTES.md`.
 
-## Rodar / testar
-- O banco é carregado por `fetch`: use o APK/PWA ou um servidor (`python3 -m http.server`), não abra o `index.html` direto do arquivo.
-- `npm run check` e `python3 tests/ui-smoke.py`.
-- GitHub: Actions → "Compilar HyNex AI (APK)".
+## Rodar e testar
+- Banco carregado por `fetch`: use o APK/PWA ou um servidor local (`python3 -m http.server`).
+- `npm run check` (banco + motor) e `python3 tests/ui-smoke.py` (interface, Playwright).
+- GitHub: Actions → "Compilar Nex (APK)". Ícones e splash saem de `assets/` (gerados do cavaleiro). `minSdk` 27 (Android 8.1).
 
-## Links da tela inicial
-`links.json` (nome, url, icone, cor, destaque). Troque `SEU_USUARIO` pelo seu @.
+## Documentos
+- `RELATORIO.md` — concluído e pendente.
+- `docs/MIGRACAO.md` — como levar o progresso do app anterior.
+- `docs/SERVIDOR.md` — contas, ranking e sincronização (ainda não implementados): contrato e o que falta configurar.
+- `links.json` — links da tela inicial (nome, url, ícone, cor, destaque).

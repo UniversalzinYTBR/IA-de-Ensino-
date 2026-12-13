@@ -1,7 +1,7 @@
-/* HyNex AI — motor de estudo (sem dependências). Funciona no navegador (window.HXEngine) e no Node (require). */
+/* Nex — motor de estudo (sem dependências). Funciona no navegador (window.NexEngine) e no Node (require). */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory();
-  else root.HXEngine = factory();
+  else root.NexEngine = factory();
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
@@ -94,10 +94,41 @@
     if (last === "x") return w;
     return w + "es";
   }
+  function pluralFr(w) { // regra geral; irregulares vêm explícitos no banco
+    if (w.indexOf(" ") >= 0) return null;
+    if (/[sxz]$/.test(w)) return w;
+    if (/(eau|au|eu)$/.test(w)) return w + "x";
+    if (/al$/.test(w)) return w.slice(0, -2) + "aux";
+    return w + "s";
+  }
+  function pluralIt(w, pos) { // regra geral por gênero; casos como -co/-go/-cia vêm explícitos no banco
+    if (w.indexOf(" ") >= 0 || /[àèìòù]$/.test(w)) return /[àèìòù]$/.test(w) ? w : null;
+    if (/o$/.test(w)) return w.slice(0, -1) + "i";
+    if (/a$/.test(w)) return w.slice(0, -1) + (pos === "nm" ? "i" : "e");
+    if (/e$/.test(w)) return w.slice(0, -1) + "i";
+    return null;
+  }
   function pluralOf(entry, lang) {
     if (entry.pl === "-") return null;
     if (entry.pl) return entry.pl;
-    return lang === "es" ? pluralEs(entry.w) : pluralEn(entry.w);
+    if (lang === "es") return pluralEs(entry.w);
+    if (lang === "fr") return pluralFr(entry.w);
+    if (lang === "it") return pluralIt(entry.w, entry.pos);
+    return pluralEn(entry.w);
+  }
+  var LANG_CODES = ["en", "es", "fr", "it"];
+  // Artigo definido (singular ou plural) de um substantivo; vazio quando o idioma não usa/ não há dado.
+  function articleFor(entry, lang, plural) {
+    if (!isNoun(entry.pos)) return "";
+    if (lang === "es") return articleEs(entry.pos, plural);
+    if (lang === "fr" || lang === "it") { var g = entry.gr || {}; return (plural ? g.artpl : g.art) || ""; }
+    return "";
+  }
+  function joinArt(art, word) { return !art ? word : (/['’]$/.test(art) ? art + word : art + " " + word); }
+  // "la casa" / "l'eau" / "les maisons" / "house" — palavra já com artigo quando o idioma usa.
+  function displayName(entry, lang, plural) {
+    var w = plural ? (pluralOf(entry, lang) || entry.w) : entry.w;
+    return joinArt(articleFor(entry, lang, plural), w);
   }
   function isNoun(pos) { return pos === "n" || pos === "nm" || pos === "nf" || pos === "nf*"; }
   function articleEs(pos, plural) {
@@ -145,7 +176,7 @@
     var conj = g.conjugacao && typeof g.conjugacao === "string" && !isGenericUso(g.conjugacao) ? g.conjugacao : "";
     return [String(x.palavra || "").trim(), String(x.traducao || "").trim(), String(x.classe || "").trim(),
       String(x.plural != null && x.plural !== "" ? x.plural : (g.plural || "")).trim(), ex, ext, uso,
-      { art: String(g.artigo || ""), gen: String(g.genero || ""), conj: conj }];
+      { art: String(g.artigo || ""), artpl: String(g.artigo_plural || ""), gen: String(g.genero || ""), conj: conj }];
   }
   function isActive(l) {
     var v = l.Active !== undefined ? l.Active : (l.active !== undefined ? l.active : l.ativo);
@@ -200,7 +231,7 @@
     return deck._byT;
   }
 
-  function langName(lang) { return lang === "es" ? "espanhol" : "inglês britânico"; }
+  function langName(lang) { return { es: "espanhol", fr: "francês", it: "italiano" }[lang] || "inglês britânico"; }
 
   function makeQuestion(deck, entry, type, rng, pluralCache) {
     rng = rng || Math.random;
@@ -211,8 +242,11 @@
     if (type === "plural") {
       var pl = pluralOf(entry, lang);
       if (!isNoun(entry.pos) || !pl || pl === entry.w) return null;
-      var sg = lang === "es" ? articleEs(entry.pos, false) + " " + entry.w : entry.w;
-      var wrong = lang === "es" ? [entry.w + "s", entry.w + "es", entry.w] : [entry.w + "s", entry.w + "es", entry.w.replace(/y$/, "ies")];
+      var sg = displayName(entry, lang, false);
+      var wrong = lang === "es" ? [entry.w + "s", entry.w + "es", entry.w]
+        : lang === "fr" ? [entry.w + "s", entry.w + "x", entry.w]
+        : lang === "it" ? [entry.w.slice(0, -1) + "i", entry.w.slice(0, -1) + "e", entry.w]
+        : [entry.w + "s", entry.w + "es", entry.w.replace(/y$/, "ies")];
       var opts = [pl];
       wrong.forEach(function (x) { if (opts.indexOf(x) < 0) opts.push(x); });
       if (opts.length < 3) return null;
@@ -221,7 +255,7 @@
       q.hint = entry.t;
       q.options = shuffle(opts.slice(0, 4), rng);
       q.answer = pl;
-      q.explain = "O plural de " + sg + " é “" + (lang === "es" ? articleEs(entry.pos, true) + " " : "") + pl + "”.";
+      q.explain = "O plural de " + sg + " é “" + displayName(entry, lang, true) + "”.";
       return q;
     }
     if (type === "cloze") {
@@ -257,7 +291,7 @@
     if (type === "choice_pt") {
       var d1 = distractors(deck, entry, 3, rng).map(function (d) { return d.t; });
       q.type = "choice"; q.sub = "choice_pt";
-      q.prompt = "O que significa “" + (lang === "es" && isNoun(entry.pos) ? articleEs(entry.pos, false) + " " : "") + entry.w + "”?";
+      q.prompt = "O que significa “" + displayName(entry, lang, false) + "”?";
       q.speak = entry.w;
       q.options = shuffle([entry.t].concat(d1), rng);
       q.answer = entry.t;
@@ -374,17 +408,49 @@
   }
 
   /* ---------- estado ---------- */
+  /* ---------- personalização (Premium é só estética) e pontos ---------- */
+  var THEMES = [
+    { id: "nex", nome: "Nex Escuro", premium: false }, { id: "claro", nome: "Claro", premium: false },
+    { id: "oceano", nome: "Oceano", premium: true }, { id: "aurora", nome: "Aurora", premium: true }, { id: "grafite", nome: "Grafite", premium: true }
+  ];
+  var FRAMES = [
+    { id: "none", nome: "Sem moldura", premium: false }, { id: "simples", nome: "Ciano", premium: false },
+    { id: "ouro", nome: "Ouro", premium: true }, { id: "cristal", nome: "Cristal", premium: true }, { id: "cavaleiro", nome: "Cavaleiro", premium: true }
+  ];
+  var POINTS_WORD = 10, POINTS_LESSON = 50, POINTS_EXAM = 100, DAILY_POINTS_CAP = 500, HISTORY_DAYS = 60;
+  function findItem(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
+  // O Premium NÃO altera pontos nem ranking: só libera itens visuais.
+  function canUse(state, kind, id) {
+    var it = findItem(kind === "theme" ? THEMES : FRAMES, id);
+    return !!it && (!it.premium || !!state.premium);
+  }
   function emptyState() {
-    return { v: 2, lang: "en", level: { en: "a1", es: "a1" }, goal: 10, words: {}, lessons: {}, exam: {}, today: { d: "", n: 0 }, grammarDone: {} };
+    return { v: 3, lang: "en", level: { en: "a1", es: "a1", fr: "a1", it: "a1" }, goal: 10, words: {}, lessons: {}, exam: {}, today: { d: "", n: 0 }, grammarDone: {},
+      points: 0, history: {}, profile: { name: "", photo: "" }, cosmetics: { theme: "nex", frame: "none" }, premium: false };
   }
   function mergeState(raw) {
     var s = emptyState();
     if (!raw || typeof raw !== "object") return s;
     ["lang", "goal"].forEach(function (k) { if (raw[k] != null) s[k] = raw[k]; });
-    if (raw.level && typeof raw.level === "object") { s.level.en = raw.level.en === "a2" ? "a2" : "a1"; s.level.es = raw.level.es === "a2" ? "a2" : "a1"; }
+    if (raw.level && typeof raw.level === "object") LANG_CODES.forEach(function (c) { s.level[c] = raw.level[c] === "a2" ? "a2" : "a1"; });
     ["words", "lessons", "exam", "grammarDone"].forEach(function (k) { if (raw[k] && typeof raw[k] === "object") s[k] = raw[k]; });
     if (raw.today && typeof raw.today === "object") s.today = { d: String(raw.today.d || ""), n: +raw.today.n || 0 };
-    if (s.lang !== "en" && s.lang !== "es") s.lang = "en";
+    if (LANG_CODES.indexOf(s.lang) < 0) s.lang = "en";
+    s.points = Math.max(0, Math.floor(+raw.points || 0));
+    if (raw.history && typeof raw.history === "object") {
+      Object.keys(raw.history).slice(-HISTORY_DAYS).forEach(function (d) {
+        var x = raw.history[d] || {};
+        if (/^\d{4}-\d{2}-\d{2}$/.test(d)) s.history[d] = { p: Math.max(0, +x.p || 0), c: Math.max(0, +x.c || 0), w: Math.max(0, +x.w || 0) };
+      });
+    }
+    if (raw.profile && typeof raw.profile === "object") {
+      s.profile.name = String(raw.profile.name || "").slice(0, 24);
+      var ph = String(raw.profile.photo || ""); s.profile.photo = /^data:image\/(jpeg|png|webp);base64,/.test(ph) && ph.length < 60000 ? ph : "";
+    }
+    s.premium = raw.premium === true;
+    var cz = raw.cosmetics || {};
+    s.cosmetics.theme = canUse(s, "theme", cz.theme) ? cz.theme : "nex";
+    s.cosmetics.frame = canUse(s, "frame", cz.frame) ? cz.frame : "none";
     s.goal = [5, 10, 15, 20, 25].indexOf(+s.goal) >= 0 ? +s.goal : 10;
     return s;
   }
@@ -393,7 +459,7 @@
     legacyList.forEach(function (k) {
       if (typeof k !== "string" || k.indexOf(":") < 0) return;
       var p = k.split(":"), lang = p[0], w = p.slice(1).join(":");
-      if (lang !== "en" && lang !== "es") return;
+      if (LANG_CODES.indexOf(lang) < 0) return;
       var key = lang + "_a1:" + w;
       if (!state.words[key]) state.words[key] = { c: 2, w: 0, t: 0 };
     });
@@ -407,19 +473,44 @@
     if (q.kind !== "vocab") return;
     var r = state.words[q.key] || (state.words[q.key] = { c: 0, w: 0, t: 0 });
     r.t = now || Date.now();
+    var d = today();
+    var hist = state.history[d] || (state.history[d] = { p: 0, c: 0, w: 0 });
     if (ok) {
-      r.c++;
-      var d = today();
+      r.c++; hist.c++;
       if (state.today.d !== d) state.today = { d: d, n: 0, seen: {} };
       state.today.seen = state.today.seen || {};
-      if (!state.today.seen[q.key]) { state.today.seen[q.key] = 1; state.today.n++; }
-    } else { r.w++; if (r.c > 0) r.c--; }
+      if (!state.today.seen[q.key]) {
+        state.today.seen[q.key] = 1; state.today.n++;
+        addPoints(state, POINTS_WORD); // só a 1ª vez que a palavra é acertada no dia
+      }
+    } else { r.w++; hist.w++; if (r.c > 0) r.c--; }
+    pruneHistory(state);
+  }
+  function addPoints(state, n) {
+    var d = today(), hist = state.history[d] || (state.history[d] = { p: 0, c: 0, w: 0 });
+    var room = Math.max(0, DAILY_POINTS_CAP - hist.p), add = Math.min(n, room);
+    hist.p += add; state.points += add; return add;
+  }
+  function pruneHistory(state) {
+    var ks = Object.keys(state.history).sort();
+    while (ks.length > HISTORY_DAYS) delete state.history[ks.shift()];
+  }
+  function lastDays(state, n) {
+    var out = [], base = new Date();
+    for (var i = n - 1; i >= 0; i--) {
+      var t = new Date(base.getFullYear(), base.getMonth(), base.getDate() - i);
+      var k = t.getFullYear() + "-" + ("0" + (t.getMonth() + 1)).slice(-2) + "-" + ("0" + t.getDate()).slice(-2);
+      var h = state.history[k] || { p: 0, c: 0, w: 0 };
+      out.push({ d: k, p: h.p, c: h.c, w: h.w });
+    }
+    return out;
   }
   function lessonRec(state, deckId) { return (state.lessons[deckId] = state.lessons[deckId] || { done: {} }); }
   function completeLesson(state, deckId, n, score, total, now) {
     var rec = lessonRec(state, deckId), prev = rec.done[n];
     var best = prev ? Math.max(prev.best, score) : score;
     var passed = total > 0 && score / total >= PASS_LESSON;
+    if (passed && !(prev && prev.passed)) addPoints(state, POINTS_LESSON);
     if (passed || prev) rec.done[n] = { best: best, total: total, at: now || Date.now(), passed: passed || (prev && prev.passed) || false };
     else rec.done[n] = { best: best, total: total, at: now || Date.now(), passed: false };
     return passed;
@@ -458,6 +549,7 @@
     rec.attempts.push({ at: now || Date.now(), score: score, total: total, pass: pass });
     if (rec.attempts.length > 20) rec.attempts = rec.attempts.slice(-20);
     rec.best = Math.max(rec.best || 0, score);
+    if (pass && !rec.passed) addPoints(state, POINTS_EXAM);
     if (pass) rec.passed = true;
     return pass;
   }
@@ -465,13 +557,15 @@
   return {
     LESSON_SIZE: LESSON_SIZE, PASS_LESSON: PASS_LESSON, PASS_EXAM: PASS_EXAM, EXAM_VOCAB: EXAM_VOCAB, EXAM_GRAMMAR: EXAM_GRAMMAR,
     mulberry32: mulberry32, shuffle: shuffle, norm: norm, normLoose: normLoose, stripAccents: stripAccents,
-    pluralEn: pluralEn, pluralEs: pluralEs, pluralOf: pluralOf, isNoun: isNoun, articleEs: articleEs, posLabel: posLabel,
+    pluralEn: pluralEn, pluralEs: pluralEs, pluralOf: pluralOf, pluralFr: pluralFr, pluralIt: pluralIt, LANG_CODES: LANG_CODES, articleFor: articleFor, displayName: displayName, isNoun: isNoun, articleEs: articleEs, posLabel: posLabel,
     exampleFor: exampleFor, makeDeck: makeDeck, lessonCount: lessonCount, lessonWords: lessonWords,
     makeQuestion: makeQuestion, questionForWord: questionForWord, buildLessonPractice: buildLessonPractice, buildReview: buildReview,
     grammarQuestion: grammarQuestion, grammarBank: grammarBank, buildExam: buildExam, checkAnswer: checkAnswer,
     emptyState: emptyState, mergeState: mergeState, migrateLegacy: migrateLegacy, recordAnswer: recordAnswer,
     completeLesson: completeLesson, lessonsPassed: lessonsPassed, lessonUnlocked: lessonUnlocked, learnedCount: learnedCount,
     studiedCount: studiedCount, examRec: examRec, examPassed: examPassed, levelUnlocked: levelUnlocked, finishExam: finishExam,
+    THEMES: THEMES, FRAMES: FRAMES, canUse: canUse, addPoints: addPoints, lastDays: lastDays,
+    POINTS_WORD: POINTS_WORD, DAILY_POINTS_CAP: DAILY_POINTS_CAP,
     today: today, isGenericExample: isGenericExample, isGenericUso: isGenericUso, wordFromBank: wordFromBank,
     listsFromCatalog: listsFromCatalog, deckIdOf: deckIdOf
   };

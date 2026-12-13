@@ -1,5 +1,5 @@
-window.HX = window.HX || {};
-HX.grammar = {
+window.NexData = window.NexData || {};
+NexData.grammar = {
   en: {
     a1: [
       { id: "to-be", title: "Verbo “to be” (ser/estar)",

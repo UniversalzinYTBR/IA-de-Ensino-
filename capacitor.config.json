@@ -1,6 +1,8 @@
 {
-  "appId": "com.hynex.ai",
-  "appName": "HyNex AI",
+  "appId": "com.hynex.studio",
+  "appName": "Nex",
   "webDir": "www",
-  "android": { "allowMixedContent": false }
+  "android": {
+    "allowMixedContent": false
+  }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "descricao": "Catálogo de listas de idiomas do HyNex AI. Active=true habilita a lista; false desabilita.",
+  "descricao": "Catálogo de listas de idiomas do Nex. Active=true habilita a lista; false desabilita.",
   "listas": [
     {
       "id": "en_A1_1000",
@@ -18,6 +18,24 @@
       "nivel": "A1",
       "arquivo": "bank/linguagem/Espanhol/A1_ES_1000.json",
       "quantidade": 1000,
+      "Active": true
+    },
+    {
+      "id": "fr_A1_100",
+      "idioma": "Francês",
+      "codigo": "fr",
+      "nivel": "A1",
+      "arquivo": "bank/linguagem/Frances/A1_FR_100.json",
+      "quantidade": 100,
+      "Active": true
+    },
+    {
+      "id": "it_A1_100",
+      "idioma": "Italiano",
+      "codigo": "it",
+      "nivel": "A1",
+      "arquivo": "bank/linguagem/Italiano/A1_IT_100.json",
+      "quantidade": 100,
       "Active": true
     }
   ]

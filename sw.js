@@ -1,6 +1,6 @@
-const CACHE = "hynex-ai-v12";
+const CACHE = "nex-v1";
 const FILES = ["./", "./index.html", "./style.css", "./manifest.json", "./links.json",
-  "./js/engine.js", "./js/app.js", "./dados/gramatica.js", "./bank/Addlist.json",
+  "./js/engine.js", "./js/knight.js", "./js/app.js", "./dados/gramatica.js", "./bank/Addlist.json",
   "./assets/icons/icon-192.png", "./assets/icons/icon-512.png", "./assets/icons/instagram.svg"].map(encodeURI);
 
 // Guarda também as listas ativas do catálogo bank/Addlist.json (offline desde a primeira abertura)

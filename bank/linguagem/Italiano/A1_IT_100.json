@@ -1,0 +1,1632 @@
+{
+ "meta": {
+  "idioma": "Italiano",
+  "codigo": "it",
+  "nivel": "A1",
+  "quantidade": 100,
+  "meta_final": 1000,
+  "formato": "palavra, traducao (pt-BR), classe, plural, exemplo, traducao_exemplo, uso, gramatica{genero,artigo,artigo_plural}"
+ },
+ "palavras": [
+  {
+   "id": "it_a1_0001",
+   "palavra": "ciao",
+   "traducao": "oi / tchau",
+   "classe": "int",
+   "plural": "",
+   "exemplo": "Ciao, come stai?",
+   "traducao_exemplo": "Oi, como vai?",
+   "uso": "Informal: serve para cumprimentar e para se despedir.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0002",
+   "palavra": "buongiorno",
+   "traducao": "bom dia",
+   "classe": "int",
+   "plural": "",
+   "exemplo": "Buongiorno, signora!",
+   "traducao_exemplo": "Bom dia, senhora!",
+   "uso": "Usado até o meio da tarde; depois, “buonasera”.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0003",
+   "palavra": "buonasera",
+   "traducao": "boa tarde / boa noite",
+   "classe": "int",
+   "plural": "",
+   "exemplo": "Buonasera a tutti!",
+   "traducao_exemplo": "Boa noite a todos!",
+   "uso": "Cumprimento do fim da tarde em diante.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0004",
+   "palavra": "buonanotte",
+   "traducao": "boa noite (ao dormir)",
+   "classe": "int",
+   "plural": "",
+   "exemplo": "Buonanotte, a domani!",
+   "traducao_exemplo": "Boa noite, até amanhã!",
+   "uso": "Só para se despedir à noite ou antes de dormir.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0005",
+   "palavra": "grazie",
+   "traducao": "obrigado(a)",
+   "classe": "int",
+   "plural": "",
+   "exemplo": "Grazie mille per l'aiuto.",
+   "traducao_exemplo": "Muito obrigado pela ajuda.",
+   "uso": "Não muda por gênero; resposta: “prego”.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0006",
+   "palavra": "prego",
+   "traducao": "de nada / por favor",
+   "classe": "int",
+   "plural": "",
+   "exemplo": "Prego, si accomodi.",
+   "traducao_exemplo": "De nada, fique à vontade.",
+   "uso": "Resposta a “grazie”; também usado ao oferecer algo.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0007",
+   "palavra": "per favore",
+   "traducao": "por favor",
+   "classe": "phr",
+   "plural": "",
+   "exemplo": "Un caffè, per favore.",
+   "traducao_exemplo": "Um café, por favor.",
+   "uso": "Também se diz “per piacere”.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0008",
+   "palavra": "scusa",
+   "traducao": "desculpe (informal)",
+   "classe": "int",
+   "plural": "",
+   "exemplo": "Scusa, che ora è?",
+   "traducao_exemplo": "Desculpe, que horas são?",
+   "uso": "Informal; no tratamento formal: “scusi”.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0009",
+   "palavra": "arrivederci",
+   "traducao": "até logo",
+   "classe": "int",
+   "plural": "",
+   "exemplo": "Arrivederci, a presto!",
+   "traducao_exemplo": "Até logo, até breve!",
+   "uso": "Despedida educada; informal: ciao.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0010",
+   "palavra": "benvenuto",
+   "traducao": "bem-vindo",
+   "classe": "adj",
+   "plural": "",
+   "exemplo": "Benvenuto a Roma!",
+   "traducao_exemplo": "Bem-vindo a Roma!",
+   "uso": "Concorda: benvenuta, benvenuti, benvenute.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0011",
+   "palavra": "essere",
+   "traducao": "ser / estar",
+   "classe": "v",
+   "plural": "",
+   "exemplo": "Voglio essere puntuale.",
+   "traducao_exemplo": "Quero ser pontual.",
+   "uso": "Presente: io sono, tu sei, lui è, noi siamo, voi siete, loro sono; também é auxiliar.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0012",
+   "palavra": "avere",
+   "traducao": "ter",
+   "classe": "v",
+   "plural": "",
+   "exemplo": "Devo avere pazienza.",
+   "traducao_exemplo": "Preciso ter paciência.",
+   "uso": "Presente: io ho, tu hai, lui ha, noi abbiamo, voi avete, loro hanno; o h é mudo.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0013",
+   "palavra": "andare",
+   "traducao": "ir",
+   "classe": "v",
+   "plural": "",
+   "exemplo": "Voglio andare a Roma.",
+   "traducao_exemplo": "Quero ir a Roma.",
+   "uso": "Irregular: vado, vai, va, andiamo, andate, vanno.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0014",
+   "palavra": "fare",
+   "traducao": "fazer",
+   "classe": "v",
+   "plural": "",
+   "exemplo": "Devo fare la spesa.",
+   "traducao_exemplo": "Preciso fazer as compras.",
+   "uso": "Irregular: faccio, fai, fa, facciamo, fate, fanno.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0015",
+   "palavra": "volere",
+   "traducao": "querer",
+   "classe": "v",
+   "plural": "",
+   "exemplo": "Non posso volere tutto.",
+   "traducao_exemplo": "Não posso querer tudo.",
+   "uso": "Irregular: voglio, vuoi, vuole, vogliamo, volete, vogliono.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0016",
+   "palavra": "potere",
+   "traducao": "poder",
+   "classe": "v",
+   "plural": "",
+   "exemplo": "Vorrei poter venire domani.",
+   "traducao_exemplo": "Gostaria de poder vir amanhã.",
+   "uso": "Irregular: posso, puoi, può, possiamo, potete, possono; antes de outro verbo perde o -e: poter venire.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0017",
+   "palavra": "mangiare",
+   "traducao": "comer",
+   "classe": "v",
+   "plural": "",
+   "exemplo": "Vogliamo mangiare la pizza.",
+   "traducao_exemplo": "Queremos comer pizza.",
+   "uso": "Regular em -are; com “noi”: mangiamo.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0018",
+   "palavra": "bere",
+   "traducao": "beber",
+   "classe": "v",
+   "plural": "",
+   "exemplo": "Voglio bere un'acqua.",
+   "traducao_exemplo": "Quero beber uma água.",
+   "uso": "Irregular: bevo, bevi, beve, beviamo, bevete, bevono.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0019",
+   "palavra": "parlare",
+   "traducao": "falar",
+   "classe": "v",
+   "plural": "",
+   "exemplo": "Vorrei parlare italiano.",
+   "traducao_exemplo": "Gostaria de falar italiano.",
+   "uso": "Regular em -are; “parlare con” alguém.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0020",
+   "palavra": "amare",
+   "traducao": "amar",
+   "classe": "v",
+   "plural": "",
+   "exemplo": "Non è facile amare tutti.",
+   "traducao_exemplo": "Não é fácil amar a todos.",
+   "uso": "Regular em -are; mais forte que “volere bene”, usado entre amigos e família.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0021",
+   "palavra": "abitare",
+   "traducao": "morar",
+   "classe": "v",
+   "plural": "",
+   "exemplo": "Vogliamo abitare a Milano.",
+   "traducao_exemplo": "Queremos morar em Milão.",
+   "uso": "Regular em -are; o h é mudo.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0022",
+   "palavra": "lavorare",
+   "traducao": "trabalhar",
+   "classe": "v",
+   "plural": "",
+   "exemplo": "Devo lavorare domani.",
+   "traducao_exemplo": "Preciso trabalhar amanhã.",
+   "uso": "Regular em -are; “lavorare in” + lugar de trabalho.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0023",
+   "palavra": "venire",
+   "traducao": "vir",
+   "classe": "v",
+   "plural": "",
+   "exemplo": "Puoi venire da me.",
+   "traducao_exemplo": "Você pode vir à minha casa.",
+   "uso": "Irregular: vengo, vieni, viene, veniamo, venite, vengono.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0024",
+   "palavra": "vedere",
+   "traducao": "ver",
+   "classe": "v",
+   "plural": "",
+   "exemplo": "Voglio vedere questo film.",
+   "traducao_exemplo": "Quero ver este filme.",
+   "uso": "Regular em -ere; particípio irregular: visto.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0025",
+   "palavra": "sapere",
+   "traducao": "saber",
+   "classe": "v",
+   "plural": "",
+   "exemplo": "Voglio sapere la verità.",
+   "traducao_exemplo": "Quero saber a verdade.",
+   "uso": "Irregular: so, sai, sa, sappiamo, sapete, sanno; conhecer pessoas é “conoscere”.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0026",
+   "palavra": "prendere",
+   "traducao": "pegar / tomar",
+   "classe": "v",
+   "plural": "",
+   "exemplo": "Vado a prendere l'autobus.",
+   "traducao_exemplo": "Vou pegar o ônibus.",
+   "uso": "Também para bebidas e refeições: prendere un caffè.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0027",
+   "palavra": "dare",
+   "traducao": "dar",
+   "classe": "v",
+   "plural": "",
+   "exemplo": "Voglio dare un regalo a mia madre.",
+   "traducao_exemplo": "Quero dar um presente à minha mãe.",
+   "uso": "Irregular: do, dai, dà, diamo, date, danno.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0028",
+   "palavra": "guardare",
+   "traducao": "olhar / assistir",
+   "classe": "v",
+   "plural": "",
+   "exemplo": "Mi piace guardare la tv.",
+   "traducao_exemplo": "Gosto de assistir à tv.",
+   "uso": "Sem preposição: guardare un film.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0029",
+   "palavra": "dormire",
+   "traducao": "dormir",
+   "classe": "v",
+   "plural": "",
+   "exemplo": "Devo dormire otto ore.",
+   "traducao_exemplo": "Preciso dormir oito horas.",
+   "uso": "Regular em -ire: dormo, dormi, dorme.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0030",
+   "palavra": "comprare",
+   "traducao": "comprar",
+   "classe": "v",
+   "plural": "",
+   "exemplo": "Vado a comprare il pane.",
+   "traducao_exemplo": "Vou comprar pão.",
+   "uso": "Regular em -are.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0031",
+   "palavra": "libro",
+   "traducao": "livro",
+   "classe": "nm",
+   "plural": "libri",
+   "exemplo": "Questo libro è molto interessante.",
+   "traducao_exemplo": "Este livro é muito interessante.",
+   "uso": "Plural: libri.",
+   "gramatica": {
+    "plural": "libri",
+    "genero": "masculino",
+    "artigo": "il",
+    "artigo_plural": "i"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0032",
+   "palavra": "uomo",
+   "traducao": "homem",
+   "classe": "nm",
+   "plural": "uomini",
+   "exemplo": "Quest'uomo è il mio professore.",
+   "traducao_exemplo": "Este homem é meu professor.",
+   "uso": "Plural irregular: uomini.",
+   "gramatica": {
+    "plural": "uomini",
+    "genero": "masculino",
+    "artigo": "l'",
+    "artigo_plural": "gli"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0033",
+   "palavra": "bambino",
+   "traducao": "criança (menino)",
+   "classe": "nm",
+   "plural": "bambini",
+   "exemplo": "Il bambino gioca in giardino.",
+   "traducao_exemplo": "A criança brinca no jardim.",
+   "uso": "Feminino: bambina.",
+   "gramatica": {
+    "plural": "bambini",
+    "genero": "masculino",
+    "artigo": "il",
+    "artigo_plural": "i"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0034",
+   "palavra": "amico",
+   "traducao": "amigo",
+   "classe": "nm",
+   "plural": "amici",
+   "exemplo": "Il mio amico abita a Torino.",
+   "traducao_exemplo": "Meu amigo mora em Turim.",
+   "uso": "Plural em -ci: amici; feminino: amica.",
+   "gramatica": {
+    "plural": "amici",
+    "genero": "masculino",
+    "artigo": "l'",
+    "artigo_plural": "gli"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0035",
+   "palavra": "padre",
+   "traducao": "pai",
+   "classe": "nm",
+   "plural": "padri",
+   "exemplo": "Mio padre lavora qui.",
+   "traducao_exemplo": "Meu pai trabalha aqui.",
+   "uso": "Informal: papà.",
+   "gramatica": {
+    "plural": "padri",
+    "genero": "masculino",
+    "artigo": "il",
+    "artigo_plural": "i"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0036",
+   "palavra": "fratello",
+   "traducao": "irmão",
+   "classe": "nm",
+   "plural": "fratelli",
+   "exemplo": "Mio fratello ha dieci anni.",
+   "traducao_exemplo": "Meu irmão tem dez anos.",
+   "uso": "Feminino: sorella.",
+   "gramatica": {
+    "plural": "fratelli",
+    "genero": "masculino",
+    "artigo": "il",
+    "artigo_plural": "i"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0037",
+   "palavra": "cane",
+   "traducao": "cachorro",
+   "classe": "nm",
+   "plural": "cani",
+   "exemplo": "Il cane dorme sul divano.",
+   "traducao_exemplo": "O cachorro dorme no sofá.",
+   "uso": "Plural: cani.",
+   "gramatica": {
+    "plural": "cani",
+    "genero": "masculino",
+    "artigo": "il",
+    "artigo_plural": "i"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0038",
+   "palavra": "pane",
+   "traducao": "pão",
+   "classe": "nm",
+   "plural": "-",
+   "exemplo": "Compro il pane ogni mattina.",
+   "traducao_exemplo": "Compro pão toda manhã.",
+   "uso": "Normalmente incontável (sem plural).",
+   "gramatica": {
+    "plural": "-",
+    "genero": "masculino",
+    "artigo": "il",
+    "artigo_plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0039",
+   "palavra": "formaggio",
+   "traducao": "queijo",
+   "classe": "nm",
+   "plural": "formaggi",
+   "exemplo": "Mi piace il formaggio.",
+   "traducao_exemplo": "Eu gosto de queijo.",
+   "uso": "Plural: formaggi.",
+   "gramatica": {
+    "plural": "formaggi",
+    "genero": "masculino",
+    "artigo": "il",
+    "artigo_plural": "i"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0040",
+   "palavra": "caffè",
+   "traducao": "café",
+   "classe": "nm",
+   "plural": "caffè",
+   "exemplo": "Vorrei un caffè.",
+   "traducao_exemplo": "Eu gostaria de um café.",
+   "uso": "Invariável no plural; o acento grave é obrigatório.",
+   "gramatica": {
+    "plural": "caffè",
+    "genero": "masculino",
+    "artigo": "il",
+    "artigo_plural": "i"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0041",
+   "palavra": "giorno",
+   "traducao": "dia",
+   "classe": "nm",
+   "plural": "giorni",
+   "exemplo": "Che giorno è oggi?",
+   "traducao_exemplo": "Que dia é hoje?",
+   "uso": "“Buongiorno” vem de “buon giorno”.",
+   "gramatica": {
+    "plural": "giorni",
+    "genero": "masculino",
+    "artigo": "il",
+    "artigo_plural": "i"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0042",
+   "palavra": "tempo",
+   "traducao": "tempo",
+   "classe": "nm",
+   "plural": "tempi",
+   "exemplo": "Non ho tempo.",
+   "traducao_exemplo": "Não tenho tempo.",
+   "uso": "Também significa clima: che tempo fa?",
+   "gramatica": {
+    "plural": "tempi",
+    "genero": "masculino",
+    "artigo": "il",
+    "artigo_plural": "i"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0043",
+   "palavra": "paese",
+   "traducao": "país / vilarejo",
+   "classe": "nm",
+   "plural": "paesi",
+   "exemplo": "Il Brasile è un grande paese.",
+   "traducao_exemplo": "O Brasil é um país grande.",
+   "uso": "Também significa vilarejo.",
+   "gramatica": {
+    "plural": "paesi",
+    "genero": "masculino",
+    "artigo": "il",
+    "artigo_plural": "i"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0044",
+   "palavra": "nome",
+   "traducao": "nome",
+   "classe": "nm",
+   "plural": "nomi",
+   "exemplo": "Qual è il tuo nome?",
+   "traducao_exemplo": "Qual é o seu nome?",
+   "uso": "“Cognome” = sobrenome.",
+   "gramatica": {
+    "plural": "nomi",
+    "genero": "masculino",
+    "artigo": "il",
+    "artigo_plural": "i"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0045",
+   "palavra": "lavoro",
+   "traducao": "trabalho",
+   "classe": "nm",
+   "plural": "lavori",
+   "exemplo": "Il mio lavoro è interessante.",
+   "traducao_exemplo": "Meu trabalho é interessante.",
+   "uso": "Plural: lavori.",
+   "gramatica": {
+    "plural": "lavori",
+    "genero": "masculino",
+    "artigo": "il",
+    "artigo_plural": "i"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0046",
+   "palavra": "cavallo",
+   "traducao": "cavalo",
+   "classe": "nm",
+   "plural": "cavalli",
+   "exemplo": "Il cavallo corre veloce.",
+   "traducao_exemplo": "O cavalo corre rápido.",
+   "uso": "Plural: cavalli.",
+   "gramatica": {
+    "plural": "cavalli",
+    "genero": "masculino",
+    "artigo": "il",
+    "artigo_plural": "i"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0047",
+   "palavra": "giornale",
+   "traducao": "jornal",
+   "classe": "nm",
+   "plural": "giornali",
+   "exemplo": "Leggo il giornale la mattina.",
+   "traducao_exemplo": "Leio o jornal de manhã.",
+   "uso": "Plural: giornali.",
+   "gramatica": {
+    "plural": "giornali",
+    "genero": "masculino",
+    "artigo": "il",
+    "artigo_plural": "i"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0048",
+   "palavra": "bicchiere",
+   "traducao": "copo",
+   "classe": "nm",
+   "plural": "bicchieri",
+   "exemplo": "Vorrei un bicchiere d'acqua.",
+   "traducao_exemplo": "Eu gostaria de um copo d'água.",
+   "uso": "Plural: bicchieri.",
+   "gramatica": {
+    "plural": "bicchieri",
+    "genero": "masculino",
+    "artigo": "il",
+    "artigo_plural": "i"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0049",
+   "palavra": "albero",
+   "traducao": "árvore",
+   "classe": "nm",
+   "plural": "alberi",
+   "exemplo": "L'albero è molto alto.",
+   "traducao_exemplo": "A árvore é muito alta.",
+   "uso": "Masculino, apesar de ser ligado à natureza; plural: alberi.",
+   "gramatica": {
+    "plural": "alberi",
+    "genero": "masculino",
+    "artigo": "l'",
+    "artigo_plural": "gli"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0050",
+   "palavra": "ragazzo",
+   "traducao": "garoto / namorado",
+   "classe": "nm",
+   "plural": "ragazzi",
+   "exemplo": "Il ragazzo legge un libro.",
+   "traducao_exemplo": "O garoto lê um livro.",
+   "uso": "Também “namorado”; feminino: ragazza.",
+   "gramatica": {
+    "plural": "ragazzi",
+    "genero": "masculino",
+    "artigo": "il",
+    "artigo_plural": "i"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0051",
+   "palavra": "donna",
+   "traducao": "mulher",
+   "classe": "nf",
+   "plural": "donne",
+   "exemplo": "Questa donna è un medico.",
+   "traducao_exemplo": "Esta mulher é médica.",
+   "uso": "Plural: donne.",
+   "gramatica": {
+    "plural": "donne",
+    "genero": "feminino",
+    "artigo": "la",
+    "artigo_plural": "le"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0052",
+   "palavra": "casa",
+   "traducao": "casa",
+   "classe": "nf",
+   "plural": "case",
+   "exemplo": "La mia casa è piccola.",
+   "traducao_exemplo": "Minha casa é pequena.",
+   "uso": "“A casa” = em casa.",
+   "gramatica": {
+    "plural": "case",
+    "genero": "feminino",
+    "artigo": "la",
+    "artigo_plural": "le"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0053",
+   "palavra": "acqua",
+   "traducao": "água",
+   "classe": "nf",
+   "plural": "acque",
+   "exemplo": "Bevo un bicchiere d'acqua.",
+   "traducao_exemplo": "Bebo um copo d'água.",
+   "uso": "Antes de vogal: l'acqua; plural: acque.",
+   "gramatica": {
+    "plural": "acque",
+    "genero": "feminino",
+    "artigo": "l'",
+    "artigo_plural": "le"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0054",
+   "palavra": "ragazza",
+   "traducao": "garota / namorada",
+   "classe": "nf",
+   "plural": "ragazze",
+   "exemplo": "La ragazza ha dodici anni.",
+   "traducao_exemplo": "A garota tem doze anos.",
+   "uso": "Plural: ragazze.",
+   "gramatica": {
+    "plural": "ragazze",
+    "genero": "feminino",
+    "artigo": "la",
+    "artigo_plural": "le"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0055",
+   "palavra": "madre",
+   "traducao": "mãe",
+   "classe": "nf",
+   "plural": "madri",
+   "exemplo": "Mia madre cucina bene.",
+   "traducao_exemplo": "Minha mãe cozinha bem.",
+   "uso": "Informal: mamma.",
+   "gramatica": {
+    "plural": "madri",
+    "genero": "feminino",
+    "artigo": "la",
+    "artigo_plural": "le"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0056",
+   "palavra": "sorella",
+   "traducao": "irmã",
+   "classe": "nf",
+   "plural": "sorelle",
+   "exemplo": "Mia sorella abita a Roma.",
+   "traducao_exemplo": "Minha irmã mora em Roma.",
+   "uso": "Masculino: fratello.",
+   "gramatica": {
+    "plural": "sorelle",
+    "genero": "feminino",
+    "artigo": "la",
+    "artigo_plural": "le"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0057",
+   "palavra": "città",
+   "traducao": "cidade",
+   "classe": "nf",
+   "plural": "città",
+   "exemplo": "Questa città è bellissima.",
+   "traducao_exemplo": "Esta cidade é lindíssima.",
+   "uso": "Invariável no plural: le città.",
+   "gramatica": {
+    "plural": "città",
+    "genero": "feminino",
+    "artigo": "la",
+    "artigo_plural": "le"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0058",
+   "palavra": "scuola",
+   "traducao": "escola",
+   "classe": "nf",
+   "plural": "scuole",
+   "exemplo": "La scuola inizia alle otto.",
+   "traducao_exemplo": "A escola começa às oito.",
+   "uso": "Plural: scuole.",
+   "gramatica": {
+    "plural": "scuole",
+    "genero": "feminino",
+    "artigo": "la",
+    "artigo_plural": "le"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0059",
+   "palavra": "macchina",
+   "traducao": "carro",
+   "classe": "nf",
+   "plural": "macchine",
+   "exemplo": "La mia macchina è rossa.",
+   "traducao_exemplo": "Meu carro é vermelho.",
+   "uso": "Também significa máquina; “in macchina” = de carro.",
+   "gramatica": {
+    "plural": "macchine",
+    "genero": "feminino",
+    "artigo": "la",
+    "artigo_plural": "le"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0060",
+   "palavra": "tavola",
+   "traducao": "mesa",
+   "classe": "nf",
+   "plural": "tavole",
+   "exemplo": "Il libro è sulla tavola.",
+   "traducao_exemplo": "O livro está sobre a mesa.",
+   "uso": "Para o móvel também se usa “tavolo”.",
+   "gramatica": {
+    "plural": "tavole",
+    "genero": "feminino",
+    "artigo": "la",
+    "artigo_plural": "le"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0061",
+   "palavra": "sedia",
+   "traducao": "cadeira",
+   "classe": "nf",
+   "plural": "sedie",
+   "exemplo": "Prendi una sedia, per favore.",
+   "traducao_exemplo": "Pegue uma cadeira, por favor.",
+   "uso": "Plural: sedie.",
+   "gramatica": {
+    "plural": "sedie",
+    "genero": "feminino",
+    "artigo": "la",
+    "artigo_plural": "le"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0062",
+   "palavra": "porta",
+   "traducao": "porta",
+   "classe": "nf",
+   "plural": "porte",
+   "exemplo": "Chiudi la porta, per favore.",
+   "traducao_exemplo": "Feche a porta, por favor.",
+   "uso": "Plural: porte.",
+   "gramatica": {
+    "plural": "porte",
+    "genero": "feminino",
+    "artigo": "la",
+    "artigo_plural": "le"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0063",
+   "palavra": "finestra",
+   "traducao": "janela",
+   "classe": "nf",
+   "plural": "finestre",
+   "exemplo": "Apro la finestra.",
+   "traducao_exemplo": "Eu abro a janela.",
+   "uso": "Plural: finestre.",
+   "gramatica": {
+    "plural": "finestre",
+    "genero": "feminino",
+    "artigo": "la",
+    "artigo_plural": "le"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0064",
+   "palavra": "mela",
+   "traducao": "maçã",
+   "classe": "nf",
+   "plural": "mele",
+   "exemplo": "Mangio una mela.",
+   "traducao_exemplo": "Eu como uma maçã.",
+   "uso": "Plural: mele.",
+   "gramatica": {
+    "plural": "mele",
+    "genero": "feminino",
+    "artigo": "la",
+    "artigo_plural": "le"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0065",
+   "palavra": "famiglia",
+   "traducao": "família",
+   "classe": "nf",
+   "plural": "famiglie",
+   "exemplo": "La mia famiglia è grande.",
+   "traducao_exemplo": "Minha família é grande.",
+   "uso": "Plural: famiglie.",
+   "gramatica": {
+    "plural": "famiglie",
+    "genero": "feminino",
+    "artigo": "la",
+    "artigo_plural": "le"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0066",
+   "palavra": "notte",
+   "traducao": "noite",
+   "classe": "nf",
+   "plural": "notti",
+   "exemplo": "La notte è calma.",
+   "traducao_exemplo": "A noite é calma.",
+   "uso": "Plural: notti.",
+   "gramatica": {
+    "plural": "notti",
+    "genero": "feminino",
+    "artigo": "la",
+    "artigo_plural": "le"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0067",
+   "palavra": "settimana",
+   "traducao": "semana",
+   "classe": "nf",
+   "plural": "settimane",
+   "exemplo": "La settimana inizia lunedì.",
+   "traducao_exemplo": "A semana começa na segunda.",
+   "uso": "Plural: settimane.",
+   "gramatica": {
+    "plural": "settimane",
+    "genero": "feminino",
+    "artigo": "la",
+    "artigo_plural": "le"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0068",
+   "palavra": "strada",
+   "traducao": "rua / estrada",
+   "classe": "nf",
+   "plural": "strade",
+   "exemplo": "La mia strada è tranquilla.",
+   "traducao_exemplo": "Minha rua é tranquila.",
+   "uso": "Plural: strade.",
+   "gramatica": {
+    "plural": "strade",
+    "genero": "feminino",
+    "artigo": "la",
+    "artigo_plural": "le"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0069",
+   "palavra": "lingua",
+   "traducao": "língua / idioma",
+   "classe": "nf",
+   "plural": "lingue",
+   "exemplo": "L'italiano è una bella lingua.",
+   "traducao_exemplo": "O italiano é uma língua bonita.",
+   "uso": "Também é a língua (órgão).",
+   "gramatica": {
+    "plural": "lingue",
+    "genero": "feminino",
+    "artigo": "la",
+    "artigo_plural": "le"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0070",
+   "palavra": "chiave",
+   "traducao": "chave",
+   "classe": "nf",
+   "plural": "chiavi",
+   "exemplo": "Dov'è la mia chiave?",
+   "traducao_exemplo": "Onde está minha chave?",
+   "uso": "Plural: chiavi.",
+   "gramatica": {
+    "plural": "chiavi",
+    "genero": "feminino",
+    "artigo": "la",
+    "artigo_plural": "le"
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0071",
+   "palavra": "grande",
+   "traducao": "grande",
+   "classe": "adj",
+   "plural": "",
+   "exemplo": "La mia casa è grande.",
+   "traducao_exemplo": "Minha casa é grande.",
+   "uso": "Igual no masculino e no feminino; plural: grandi.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0072",
+   "palavra": "piccolo",
+   "traducao": "pequeno",
+   "classe": "adj",
+   "plural": "",
+   "exemplo": "Il gatto è piccolo.",
+   "traducao_exemplo": "O gato é pequeno.",
+   "uso": "Concorda: piccola, piccoli, piccole.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0073",
+   "palavra": "buono",
+   "traducao": "bom",
+   "classe": "adj",
+   "plural": "",
+   "exemplo": "Questo dolce è molto buono.",
+   "traducao_exemplo": "Este doce é muito bom.",
+   "uso": "Concorda: buona, buoni, buone.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0074",
+   "palavra": "cattivo",
+   "traducao": "ruim / mau",
+   "classe": "adj",
+   "plural": "",
+   "exemplo": "Il tempo è cattivo.",
+   "traducao_exemplo": "O tempo está ruim.",
+   "uso": "Concorda: cattiva, cattivi, cattive.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0075",
+   "palavra": "nuovo",
+   "traducao": "novo",
+   "classe": "adj",
+   "plural": "",
+   "exemplo": "Ho un telefono nuovo.",
+   "traducao_exemplo": "Tenho um telefone novo.",
+   "uso": "Concorda: nuova, nuovi, nuove; costuma vir depois do substantivo.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0076",
+   "palavra": "vecchio",
+   "traducao": "velho",
+   "classe": "adj",
+   "plural": "",
+   "exemplo": "Il mio vicino è vecchio.",
+   "traducao_exemplo": "Meu vizinho é velho.",
+   "uso": "Concorda: vecchia, vecchi, vecchie.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0077",
+   "palavra": "bello",
+   "traducao": "bonito",
+   "classe": "adj",
+   "plural": "",
+   "exemplo": "Il giardino è bello.",
+   "traducao_exemplo": "O jardim é bonito.",
+   "uso": "Antes de substantivo muda de forma: un bel giorno.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0078",
+   "palavra": "carino",
+   "traducao": "fofo / bonitinho",
+   "classe": "adj",
+   "plural": "",
+   "exemplo": "Il tuo cane è molto carino.",
+   "traducao_exemplo": "Seu cachorro é muito fofo.",
+   "uso": "Concorda: carina, carini, carine.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0079",
+   "palavra": "contento",
+   "traducao": "contente",
+   "classe": "adj",
+   "plural": "",
+   "exemplo": "Sono molto contento.",
+   "traducao_exemplo": "Estou muito contente.",
+   "uso": "Concorda: contenta, contenti, contente.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0080",
+   "palavra": "triste",
+   "traducao": "triste",
+   "classe": "adj",
+   "plural": "",
+   "exemplo": "Oggi sono triste.",
+   "traducao_exemplo": "Hoje estou triste.",
+   "uso": "Igual no masculino e no feminino; plural: tristi.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0081",
+   "palavra": "freddo",
+   "traducao": "frio",
+   "classe": "adj",
+   "plural": "",
+   "exemplo": "Il caffè è freddo.",
+   "traducao_exemplo": "O café está frio.",
+   "uso": "Concorda: fredda; “avere freddo” = sentir frio.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0082",
+   "palavra": "caldo",
+   "traducao": "quente",
+   "classe": "adj",
+   "plural": "",
+   "exemplo": "Il tè è caldo.",
+   "traducao_exemplo": "O chá está quente.",
+   "uso": "Concorda: calda; “avere caldo” = sentir calor.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0083",
+   "palavra": "facile",
+   "traducao": "fácil",
+   "classe": "adj",
+   "plural": "",
+   "exemplo": "Questo test è facile.",
+   "traducao_exemplo": "Este teste é fácil.",
+   "uso": "Igual nos dois gêneros; plural: facili.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0084",
+   "palavra": "difficile",
+   "traducao": "difícil",
+   "classe": "adj",
+   "plural": "",
+   "exemplo": "Questo esercizio è difficile.",
+   "traducao_exemplo": "Este exercício é difícil.",
+   "uso": "Igual nos dois gêneros; plural: difficili.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0085",
+   "palavra": "rosso",
+   "traducao": "vermelho",
+   "classe": "adj",
+   "plural": "",
+   "exemplo": "Il vino è rosso.",
+   "traducao_exemplo": "O vinho é tinto.",
+   "uso": "Concorda: rossa, rossi, rosse.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0086",
+   "palavra": "molto",
+   "traducao": "muito",
+   "classe": "adv",
+   "plural": "",
+   "exemplo": "Mangio molto pane.",
+   "traducao_exemplo": "Como muito pão.",
+   "uso": "Como advérbio não muda; como adjetivo concorda: molta, molti, molte.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0087",
+   "palavra": "poco",
+   "traducao": "pouco",
+   "classe": "adv",
+   "plural": "",
+   "exemplo": "Parlo poco italiano.",
+   "traducao_exemplo": "Falo pouco italiano.",
+   "uso": "“Un po'” = um pouco.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0088",
+   "palavra": "oggi",
+   "traducao": "hoje",
+   "classe": "adv",
+   "plural": "",
+   "exemplo": "Oggi fa bel tempo.",
+   "traducao_exemplo": "Hoje faz tempo bom.",
+   "uso": "Também em “oggi pomeriggio”.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0089",
+   "palavra": "domani",
+   "traducao": "amanhã",
+   "classe": "adv",
+   "plural": "",
+   "exemplo": "A domani!",
+   "traducao_exemplo": "Até amanhã!",
+   "uso": "Também em “domani mattina”.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0090",
+   "palavra": "ieri",
+   "traducao": "ontem",
+   "classe": "adv",
+   "plural": "",
+   "exemplo": "Ieri ha piovuto.",
+   "traducao_exemplo": "Ontem choveu.",
+   "uso": "Usado com tempos do passado.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0091",
+   "palavra": "qui",
+   "traducao": "aqui",
+   "classe": "adv",
+   "plural": "",
+   "exemplo": "Sono qui.",
+   "traducao_exemplo": "Estou aqui.",
+   "uso": "Perto de quem fala; “qua” é parecido e mais informal.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0092",
+   "palavra": "sempre",
+   "traducao": "sempre",
+   "classe": "adv",
+   "plural": "",
+   "exemplo": "Mangio sempre qui.",
+   "traducao_exemplo": "Como sempre aqui.",
+   "uso": "Vem depois do verbo conjugado.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0093",
+   "palavra": "mai",
+   "traducao": "nunca",
+   "classe": "adv",
+   "plural": "",
+   "exemplo": "Non mangio mai carne.",
+   "traducao_exemplo": "Nunca como carne.",
+   "uso": "Com verbo usa “non”: non… mai.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0094",
+   "palavra": "adesso",
+   "traducao": "agora",
+   "classe": "adv",
+   "plural": "",
+   "exemplo": "Devo uscire adesso.",
+   "traducao_exemplo": "Preciso sair agora.",
+   "uso": "Sinônimo: ora.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0095",
+   "palavra": "con",
+   "traducao": "com",
+   "classe": "prep",
+   "plural": "",
+   "exemplo": "Vado con il mio amico.",
+   "traducao_exemplo": "Vou com meu amigo.",
+   "uso": "Oposto: senza.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0096",
+   "palavra": "senza",
+   "traducao": "sem",
+   "classe": "prep",
+   "plural": "",
+   "exemplo": "Un caffè senza zucchero, per favore.",
+   "traducao_exemplo": "Um café sem açúcar, por favor.",
+   "uso": "Oposto: con.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0097",
+   "palavra": "in",
+   "traducao": "em / para",
+   "classe": "prep",
+   "plural": "",
+   "exemplo": "Vivo in Italia.",
+   "traducao_exemplo": "Moro na Itália.",
+   "uso": "Usado com países e muitos lugares: in Italia, in casa.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0098",
+   "palavra": "per",
+   "traducao": "para / por",
+   "classe": "prep",
+   "plural": "",
+   "exemplo": "Questo regalo è per te.",
+   "traducao_exemplo": "Este presente é para você.",
+   "uso": "Também significa “por”, em causa e tempo.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0099",
+   "palavra": "e",
+   "traducao": "e",
+   "classe": "conj",
+   "plural": "",
+   "exemplo": "Pane e formaggio.",
+   "traducao_exemplo": "Pão e queijo.",
+   "uso": "Antes de vogal pode virar “ed”: ed io.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  },
+  {
+   "id": "it_a1_0100",
+   "palavra": "anche",
+   "traducao": "também",
+   "classe": "adv",
+   "plural": "",
+   "exemplo": "Anche io voglio venire.",
+   "traducao_exemplo": "Eu também quero vir.",
+   "uso": "Vem antes da palavra a que se refere.",
+   "gramatica": {
+    "plural": ""
+   },
+   "status_conteudo": "completo",
+   "revisado": false
+  }
+ ]
+}

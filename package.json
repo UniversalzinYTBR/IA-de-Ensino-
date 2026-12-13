@@ -1,8 +1,8 @@
 {
-  "name": "Hyper Linguagem",
+  "name": "nex",
   "version": "0.1",
   "private": true,
-  "description": "Hyper liguagem — professor de idiomas offline (inglês britânico e espanhol)",
+  "description": "Nex — professor de idiomas offline (por Nex Studio)",
   "scripts": {
     "validar": "node scripts/validate-bank.js",
     "test": "node tests/run-tests.js",
@@ -13,5 +13,8 @@
     "@capacitor/android": "^6.1.2",
     "@capacitor/cli": "^6.1.2",
     "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5"
   }
 }

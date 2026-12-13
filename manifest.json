@@ -1,16 +1,26 @@
 {
-  "name": "HyNex AI",
-  "short_name": "HyNex AI",
+  "name": "Nex",
+  "short_name": "Nex",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "lang": "pt-BR",
-  "background_color": "#0d0718",
-  "theme_color": "#100821",
-  "description": "Professor de idiomas offline: inglês britânico e espanhol, do A1 ao A2.",
+  "background_color": "#08172b",
+  "theme_color": "#0b1f3a",
+  "description": "Nex — professor de idiomas offline: inglês britânico e espanhol. Por Nex Studio.",
   "icons": [
-    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }
