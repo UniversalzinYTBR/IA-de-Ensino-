@@ -8,7 +8,8 @@ class Q(H.func):
     def log_message(self, *a): pass
 srv = socketserver.TCPServer(("127.0.0.1", 0), functools.partial(Q, directory=root)); srv.allow_reuse_address = True
 threading.Thread(target=srv.serve_forever, daemon=True).start()
-url = "http://127.0.0.1:%d/index.html" % srv.server_address[1]
+url0 = "http://127.0.0.1:%d/index.html" % srv.server_address[1]
+url = url0 + "?nosplash"
 errs = []
 with sync_playwright() as p:
     b = p.chromium.launch()
@@ -129,6 +130,19 @@ with sync_playwright() as p:
     pg2.goto(url); pg2.wait_for_function("window.NexApp && window.NexApp.loaded()")
     assert pg2.evaluate("NexApp.migrated()") and pg2.evaluate("NexApp.getState().goal") == 15 and pg2.evaluate("NexApp.getState().words['es_a1:hola'].c") == 2 and pg2.evaluate("Object.keys(NexApp.getState().lessons.es_a1.done).length") == 1, "migração do progresso antigo"
     assert pg2.evaluate("localStorage.getItem('hynex_v2') !== null"), "dados antigos não são apagados"
+    # abertura cinematográfica: aparece, dura o mínimo, só libera o app depois e some
+    import time
+    pg3 = b.new_page(viewport={"width": 360, "height": 640}); t0 = time.time(); pg3.goto(url0, wait_until="commit")
+    pg3.wait_for_selector("#splash .sp-name", timeout=3000)
+    assert "Nex Studio" in pg3.inner_text("#splash .sp-name") and pg3.locator("#splash .kn-visor").count() == 1, "splash com cavaleiro e nome"
+    pg3.wait_for_function("NexApp.bankLoaded()", timeout=5000)
+    assert not pg3.evaluate("NexApp.loaded()"), "app só é liberado depois da abertura"
+    pg3.wait_for_function("NexApp.loaded()", timeout=8000); dur = time.time() - t0
+    assert dur >= 3.2, "abertura dura pelo menos ~3s (levou %.1fs)" % dur
+    assert pg3.locator("#splash").count() == 0, "splash removido"
+    # toque para pular só depois do banco carregado e de 1,2 s
+    pg4 = b.new_page(); pg4.goto(url0, wait_until="commit"); pg4.wait_for_function("NexApp.bankLoaded()"); pg4.wait_for_timeout(1400); pg4.click("#splash")
+    pg4.wait_for_function("NexApp.loaded()", timeout=3000)
     b.close()
 print("UI OK; erros de console:", errs[:5])
 assert not errs

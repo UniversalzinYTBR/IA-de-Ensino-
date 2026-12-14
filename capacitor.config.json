@@ -3,6 +3,8 @@
   "appName": "Nex",
   "webDir": "www",
   "android": {
-    "allowMixedContent": false
-  }
+    "allowMixedContent": false,
+    "backgroundColor": "#021733"
+  },
+  "backgroundColor": "#021733"
 }

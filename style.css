@@ -125,8 +125,28 @@ main{padding:0 16px}
 .profile-row{display:flex;gap:14px;align-items:center}.profile-row .inp{margin:0}
 .rank-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.rank-row:first-of-type{border-top:0}
 .hist{display:flex;align-items:flex-end;gap:6px;height:70px;margin-top:10px}.hist i{flex:1;background:var(--accent);border-radius:6px 6px 2px 2px;min-height:3px}
-#splash{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:50;transition:opacity .25s}
-#splash.off{opacity:0;pointer-events:none}.splash-in{display:flex;flex-direction:column;align-items:center;gap:12px}.splash-in .knight{width:120px;height:120px}.splash-in b{font-size:30px;letter-spacing:.5px}.splash-in b em{color:var(--accent);font-style:normal}.splash-in small{color:var(--muted)}
+/* Abertura cinematográfica (somente transform/opacity: leve em celulares fracos) */
+#splash{position:fixed;inset:0;background:#021733;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;transition:opacity .6s ease}
+#splash.off{opacity:0;pointer-events:none}
+#splash.off .sp-stage{transform:scale(1.2);transition:transform .6s ease-in}
+.sp-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(2,23,51,0) 38%,rgba(0,7,18,.8) 100%);pointer-events:none}
+.sp-stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:20px;animation:sp-push 7s linear forwards}
+@keyframes sp-push{from{transform:scale(1)}to{transform:scale(1.08)}}
+.sp-knight{position:relative;isolation:isolate;width:min(46vw,210px);aspect-ratio:1;opacity:0;transform:translateY(18px) scale(.94);animation:sp-rise 1s .25s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes sp-rise{to{opacity:1;transform:none}}
+.sp-knight .knight{width:100%;height:100%}
+.sp-knight .kn-visor{opacity:.12;animation:sp-ignite .55s 1.15s ease-out forwards}
+@keyframes sp-ignite{0%{opacity:.12}35%{opacity:1}55%{opacity:.45}100%{opacity:1}}
+.sp-glow{position:absolute;z-index:-1;left:50%;top:62%;width:190%;height:80%;opacity:0;transform:translate(-50%,-50%) scale(.6);background:radial-gradient(closest-side,rgba(34,228,240,.55),rgba(34,228,240,.18) 55%,rgba(34,228,240,0) 100%);animation:sp-halo .8s 1.15s ease-out forwards,sp-pulse 2.6s 1.95s ease-in-out infinite}
+@keyframes sp-halo{to{opacity:.9;transform:translate(-50%,-50%) scale(1)}}
+@keyframes sp-pulse{0%,100%{opacity:.9;transform:translate(-50%,-50%) scale(1)}50%{opacity:.45;transform:translate(-50%,-50%) scale(1.12)}}
+.sp-name{font-size:clamp(26px,8vw,40px);font-weight:800;color:#f2f7fb;opacity:0;transform:translateY(10px);letter-spacing:.16em;animation:sp-name .9s 1.9s cubic-bezier(.2,.7,.2,1) forwards}
+.sp-name em{color:#22d3ee;font-style:normal}
+@keyframes sp-name{to{opacity:1;transform:none;letter-spacing:.02em}}
+.sp-bar{position:absolute;bottom:calc(9vh + env(safe-area-inset-bottom));width:min(50vw,220px);height:3px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden;opacity:0;animation:sp-fade .5s 2.4s forwards}
+.sp-bar i{display:block;width:40%;height:100%;background:#22d3ee;border-radius:3px;animation:sp-bar 1.2s ease-in-out infinite}
+@keyframes sp-fade{to{opacity:1}}@keyframes sp-bar{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+@media(prefers-reduced-motion:reduce){.sp-stage,.sp-knight,.sp-name,.sp-bar,.sp-glow,.sp-bar i,.sp-knight .kn-visor{animation:none!important}.sp-knight,.sp-bar{opacity:1;transform:none}.sp-name{opacity:1;transform:none;letter-spacing:.02em}.sp-knight .kn-visor{opacity:1}.sp-glow{opacity:.55;transform:translate(-50%,-50%)}}
 /* personagem: animações leves (só transform/opacity) */
 .kn-eyes,.kn-bar{transform-box:fill-box;transform-origin:center}
 @keyframes kn-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}

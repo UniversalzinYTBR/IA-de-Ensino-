@@ -50,7 +50,7 @@
       '<path d="M60 2L66 14V60H54V14Z" fill="' + G + '"/><path d="M60 2L66 14V60H60Z" fill="' + G2 + '"/>' +
       '<path d="M14 58H106L102 84 86 90H34L18 84Z" fill="' + W + '"/><path d="M60 58H106L102 84 86 90H60Z" fill="' + W2 + '"/>' +
       '<path d="M24 64H96L92 80 82 85H38L28 80Z" fill="' + N + '"/>' +
-      visor(mood) + "</g>" + extras(mood) + "</svg>";
+      '<g class="kn-visor">' + visor(mood) + "</g></g>" + extras(mood) + "</svg>";
   }
   function cls(mood) { return "knight kn-" + mood + (BLINK[mood] ? " kn-blink" : ""); }
   function el(mood, extraCls) {

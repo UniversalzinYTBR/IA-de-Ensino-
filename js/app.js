@@ -1,15 +1,17 @@
-/* HyNex AI — interface. Depende de js/engine.js e dos bancos em dados/. */
+/* Nex — interface. Depende de js/engine.js, js/knight.js e do banco em bank/. */
 (function () {
   "use strict";
-  var E = window.HXEngine;
-  var HXD = window.HX || { grammar: {} };
+  var E = window.NexEngine;
+  var HXD = window.NexData || { grammar: {} };
   var GR = HXD.grammar || { en: {}, es: {} };
   // Caminhos conhecidos (usados só se bank/Addlist.json não existir ou falhar)
   var FALLBACK = {
     en_a1: ["bank/linguagem/Ingles_Britanico/A1_EN_1000.json", "bank/linguagem/Inglês Britânico/A1-N°1=1000.json"],
     en_a2: ["bank/linguagem/Ingles_Britanico/A2_EN_3000.json", "bank/linguagem/Inglês Britânico/A2-N°2=3000.json"],
     es_a1: ["bank/linguagem/Espanhol/A1_ES_1000.json", "bank/linguagem/Espanhol/A1-N°1=1000.json"],
-    es_a2: ["bank/linguagem/Espanhol/A2_ES_3000.json", "bank/linguagem/Espanhol/A2-N°2=3000.json"]
+    es_a2: ["bank/linguagem/Espanhol/A2_ES_3000.json", "bank/linguagem/Espanhol/A2-N°2=3000.json"],
+    fr_a1: ["bank/linguagem/Frances/A1_FR_100.json"],
+    it_a1: ["bank/linguagem/Italiano/A1_IT_100.json"]
   };
   var CATALOG = "bank/Addlist.json";
   var bankRows = {}, bankInfo = {}, bankError = false;
@@ -43,42 +45,25 @@
   }
   var FLAG = {
     en: '<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#012169"/><path d="M0 0L60 60M60 0L0 60" stroke="#fff" stroke-width="10"/><path d="M0 0L60 60M60 0L0 60" stroke="#C8102E" stroke-width="4"/><path d="M30 0V60M0 30H60" stroke="#fff" stroke-width="16"/><path d="M30 0V60M0 30H60" stroke="#C8102E" stroke-width="9"/></svg>',
-    es: '<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#AA151B"/><rect y="15" width="60" height="30" fill="#F1BF00"/></svg>'
+    es: '<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#AA151B"/><rect y="15" width="60" height="30" fill="#F1BF00"/></svg>',
+    fr: '<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#fff"/><rect width="20" height="60" fill="#0055A4"/><rect x="40" width="20" height="60" fill="#EF4135"/></svg>',
+    it: '<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#fff"/><rect width="20" height="60" fill="#009246"/><rect x="40" width="20" height="60" fill="#CE2B37"/></svg>'
   };
   function flagEl(lang, size) {
     var e = document.createElement("span"); e.className = "flagc"; e.innerHTML = FLAG[lang] || "";
     if (size) { e.style.width = size + "px"; e.style.height = size + "px"; }
     return e;
   }
-  var mascotN = 0;
-  function mascotSvg(mood) {
-    var eyes, mouth, gid = "mg" + (++mascotN);
-    if (mood === "cheer") {
-      eyes = '<path d="M37 58q9-12 18 0" stroke="#6ff0ff" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M65 58q9-12 18 0" stroke="#6ff0ff" stroke-width="4.5" fill="none" stroke-linecap="round"/>';
-      mouth = '<path d="M50 70q10 14 20 0z" fill="#ff8fb7" stroke="#6ff0ff" stroke-width="2.5" stroke-linejoin="round"/>';
-    } else if (mood === "soft") {
-      eyes = '<ellipse cx="46" cy="58" rx="8.5" ry="10.5" fill="#6ff0ff"/><ellipse cx="74" cy="58" rx="8.5" ry="10.5" fill="#6ff0ff"/><circle cx="49" cy="54" r="3.6" fill="#fff"/><circle cx="77" cy="54" r="3.6" fill="#fff"/><circle cx="44" cy="62" r="1.8" fill="#fff"/><circle cx="72" cy="62" r="1.8" fill="#fff"/><path d="M36 46q8-5 14-2M84 46q-8-5-14-2" stroke="#6ff0ff" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
-      mouth = '<path d="M54 74q6 4 12 0" stroke="#6ff0ff" stroke-width="3" fill="none" stroke-linecap="round"/>';
-    } else {
-      eyes = '<ellipse cx="46" cy="58" rx="8.5" ry="10.5" fill="#6ff0ff"/><ellipse cx="74" cy="58" rx="8.5" ry="10.5" fill="#6ff0ff"/><circle cx="49" cy="54" r="3.6" fill="#fff"/><circle cx="77" cy="54" r="3.6" fill="#fff"/><circle cx="44" cy="62" r="1.8" fill="#fff"/><circle cx="72" cy="62" r="1.8" fill="#fff"/>';
-      mouth = '<path d="M51 72q9 9 18 0" stroke="#6ff0ff" stroke-width="3.2" fill="none" stroke-linecap="round"/>';
-    }
-    return '<svg viewBox="0 0 120 120" role="img" aria-label="Mascote HyNex"><defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b184ff"/><stop offset="1" stop-color="#6a3df0"/></linearGradient></defs>' +
-      '<path d="M60 20V9" stroke="#b184ff" stroke-width="4" stroke-linecap="round"/><path d="M60 0l3 5.5 6 .8-4.4 4.2 1 6-5.6-3-5.6 3 1-6L51 6.3l6-.8z" fill="#ffd86b"/>' +
-      '<rect x="6" y="52" width="14" height="28" rx="7" fill="#7a46e8"/><rect x="100" y="52" width="14" height="28" rx="7" fill="#7a46e8"/><path d="M13 54q0-38 47-38t47 38" stroke="#7a46e8" stroke-width="5" fill="none"/>' +
-      '<rect x="16" y="22" width="88" height="82" rx="38" fill="url(#' + gid + ')"/><ellipse cx="38" cy="34" rx="14" ry="6" fill="#fff" opacity=".22" transform="rotate(-25 38 34)"/>' +
-      '<rect x="26" y="36" width="68" height="56" rx="26" fill="#1b1033"/>' + eyes +
-      '<circle cx="33" cy="74" r="6" fill="#ff8fb7" opacity=".75"/><circle cx="87" cy="74" r="6" fill="#ff8fb7" opacity=".75"/>' + mouth +
-      '<path d="M88 40l1.6 3.4 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="#fff" opacity=".9"/></svg>';
-  }
-  function mascotEl(mood, cls) { var d = document.createElement("div"); d.className = cls || ""; d.innerHTML = mascotSvg(mood); return d; }
-  var KEY = "hynex_v2";
+  var KEY = "nex_v1";
+  var LEGACY_KEYS = ["hynex_v2"]; // chaves da versão anterior do app: só lidas para migrar o progresso (nunca apagadas)
   var LANGS = {
     en: { name: "Inglês britânico", short: "Inglês", speech: "en-GB" },
-    es: { name: "Espanhol", short: "Espanhol", speech: "es-ES" }
+    es: { name: "Espanhol", short: "Espanhol", speech: "es-ES" },
+    fr: { name: "Francês", short: "Francês", speech: "fr-FR" },
+    it: { name: "Italiano", short: "Italiano", speech: "it-IT" }
   };
   var DEFAULT_LINKS = {
-    titulo: "Siga a HyNex",
+    titulo: "Siga a Nex Studio",
     links: [{ nome: "Instagram  @SEU_USUARIO", url: "https://www.instagram.com/SEU_USUARIO/", icone: "assets/icons/instagram.svg", cor: "#E1306C", destaque: true }]
   };
 
@@ -90,6 +75,7 @@
   function load() {
     var raw = null;
     try { raw = JSON.parse(sget(KEY) || "null"); } catch (e) { raw = null; }
+    if (!raw) for (var i = 0; i < LEGACY_KEYS.length && !raw; i++) { try { raw = JSON.parse(sget(LEGACY_KEYS[i]) || "null"); } catch (e0) { raw = null; } if (raw) migrated = true; }
     var s = E.mergeState(raw);
     if (!raw) {
       var legacy = null;
@@ -100,6 +86,7 @@
     }
     return s;
   }
+  var migrated = false;
   var state = load();
   function save() { sset(KEY, JSON.stringify(state)); }
 
@@ -139,8 +126,7 @@
     } catch (e) { /* sem voz instalada */ }
   }
   function displayWord(entry, lang) {
-    if (lang === "es" && E.isNoun(entry.pos)) return E.articleEs(entry.pos, false) + " " + entry.w;
-    return entry.w;
+    return E.displayName(entry, lang, false);
   }
 
   /* ---------- navegação ---------- */
@@ -165,7 +151,7 @@
     var learned = E.learnedCount(state, d), p = pct(learned, d.size);
     $("#levelTag").textContent = lv.toUpperCase();
     var tag = $("#homeDeckTag"); clear(tag); tag.appendChild(flagEl(lang, 16)); tag.appendChild(document.createTextNode(" " + lv.toUpperCase()));
-    ["en", "es"].forEach(function (l) {
+    E.LANG_CODES.forEach(function (l) {
       var el = $('[data-langsub="' + l + '"]'); if (!el) return;
       var a1 = deckOf(l, "a1").size, a2 = deckOf(l, "a2").size;
       el.textContent = "A1: " + (a1 ? fmt(a1) + " palavras" : "em breve") + " · A2: " + (a2 ? fmt(a2) + " palavras" : "em breve");
@@ -188,7 +174,7 @@
   }
   function renderLinks(cfg) {
     var box = $("#linksBox"); clear(box);
-    $("#linksTitle").textContent = (cfg && cfg.titulo) || "Siga a HyNex";
+    $("#linksTitle").textContent = (cfg && cfg.titulo) || "Siga a Nex Studio";
     var list = (cfg && cfg.links) || [];
     list.forEach(function (l) {
       var url = safeUrl(l.url);
@@ -221,7 +207,7 @@
   /* ---------- seletor idioma/nível ---------- */
   function langLevelBar(lang, lv, onPick) {
     var bar = h("div", { class: "filters" });
-    ["en", "es"].forEach(function (l) {
+    E.LANG_CODES.forEach(function (l) {
       bar.appendChild(h("button", { class: "filter" + (l === lang ? " active" : ""), onclick: function () { onPick(l, state.level[l]); } }, [flagEl(l, 20), " " + LANGS[l].short]));
     });
     var bar2 = h("div", { class: "filters" });
@@ -318,6 +304,7 @@
     b.appendChild(h("div", { class: "page-title" }, [h("span", { class: "eyebrow", text: "AULA " + (S.n + 1) + " · ESTUDO" }), h("h1", { text: "Aprenda as palavras" }), h("p", { text: "Palavra " + (S.i + 1) + " de " + ws.length + ". Depois você pratica." })]));
     b.appendChild(h("div", { class: "bar" }, [h("i", { style: "width:" + pct(S.i + 1, ws.length) + "%" })]));
     var card = h("div", { class: "lesson-card" });
+    card.appendChild(Knight.el("explain", "assistant"));
     card.appendChild(h("div", { class: "lesson-meta" }, [h("span", {}, [flagEl(lang, 18), " " + LANGS[lang].name]), h("span", { class: "tag", text: d.level.toUpperCase() + " · " + E.posLabel(e.pos) })]));
     card.appendChild(h("div", { class: "word", text: displayWord(e, lang) }));
     card.appendChild(h("button", { class: "speak", "aria-label": "Ouvir", text: "🔊", onclick: function () { speak(e.w, lang); } }));
@@ -325,7 +312,7 @@
     if (E.isNoun(e.pos)) {
       var pl = E.pluralOf(e, lang), line;
       if (!pl) line = "Sem plural usual (substantivo incontável).";
-      else if (lang === "es") line = "Singular: " + E.articleEs(e.pos, false) + " " + e.w + "  →  Plural: " + E.articleEs(e.pos, true) + " " + pl;
+      else if (lang !== "en") line = "Singular: " + E.displayName(e, lang, false) + "  →  Plural: " + E.displayName(e, lang, true);
       else line = "Singular: " + e.w + "  →  Plural: " + pl;
       card.appendChild(h("div", { class: "plural-line", text: line }));
     }
@@ -335,7 +322,7 @@
       if (ex.pt) card.appendChild(h("div", { class: "example-pt", text: ex.pt }));
     } else card.appendChild(h("div", { class: "auto-note", text: "Exemplo ainda não cadastrado no banco para esta palavra." }));
     if (e.uso) card.appendChild(h("div", { class: "uso" }, [h("b", { text: "Como usar: " }), e.uso]));
-    if (e.gr && lang === "es" && e.gr.art && E.isNoun(e.pos)) card.appendChild(h("div", { class: "uso" }, [h("b", { text: "Gênero e artigo: " }), (e.gr.gen ? e.gr.gen + " · " : "") + e.gr.art]));
+    if (e.gr && lang !== "en" && e.gr.art && E.isNoun(e.pos)) card.appendChild(h("div", { class: "uso" }, [h("b", { text: "Gênero e artigo: " }), (e.gr.gen ? e.gr.gen + " · " : "") + e.gr.art]));
     if (e.gr && e.gr.conj) card.appendChild(h("div", { class: "uso" }, [h("b", { text: "Conjugação: " }), e.gr.conj]));
     b.appendChild(card);
     var nav = h("div", { class: "row2" });
@@ -376,6 +363,7 @@
     ]));
     b.appendChild(h("div", { class: "bar" }, [h("i", { style: "width:" + pct(R.i, R.qs.length) + "%" })]));
     var card = h("div", { class: "quiz-card" });
+    var kn = Knight.el("explain", "assistant"); card.appendChild(kn);
     card.appendChild(h("h3", { text: q.prompt }));
     if (q.sentence) card.appendChild(h("div", { class: "cloze", text: q.sentence }));
     if (q.hint) card.appendChild(h("p", { class: "qhint", text: q.hint }));
@@ -389,6 +377,7 @@
       if (!res.ok) R.wrong.push({ q: q, given: ansText(q, given) });
       if (!exam) { E.recordAnswer(state, q, res.ok); save(); }
       if (exam) { setTimeout(nextQuestion, 220); return; }
+      Knight.set(kn, res.ok ? "correct" : "wrong");
       fb.className = "feedback-box " + (res.ok ? "ok" : "bad");
       fb.appendChild(h("b", { text: res.ok ? "Correto! ✓" : "Não foi dessa vez" }));
       if (res.note) fb.appendChild(h("div", { text: res.note }));
@@ -462,7 +451,7 @@
   function renderResult(o) {
     var b = lessonBody(); clear(b);
     var p = pct(o.score, o.total);
-    b.appendChild(mascotEl(o.pass ? "cheer" : "soft", "mascot-result mascot-float"));
+    b.appendChild(Knight.el(o.pass ? "celebrate" : "wrong", "mascot-result"));
     b.appendChild(h("div", { class: "page-title" }, [h("span", { class: "eyebrow", text: o.eyebrow }), h("h1", { text: o.title })]));
     b.appendChild(h("div", { class: "progress-card result " + (o.pass ? "pass" : "fail") }, [
       h("div", { class: "progress-top" }, [h("div", {}, [h("small", { text: "Acertos" }), h("h3", { text: o.score + " de " + o.total })]), h("strong", { text: p + "%" })]),
@@ -570,7 +559,7 @@
       main.onclick = function () {
         if (!det.hasChildNodes()) {
           det.appendChild(h("div", { class: "tag", text: E.posLabel(e.pos) }));
-          if (E.isNoun(e.pos)) { var pl = E.pluralOf(e, d.lang); det.appendChild(h("div", { class: "plural-line", text: pl ? "Plural: " + (d.lang === "es" ? E.articleEs(e.pos, true) + " " : "") + pl : "Sem plural usual" })); }
+          if (E.isNoun(e.pos)) { var pl = E.pluralOf(e, d.lang); det.appendChild(h("div", { class: "plural-line", text: pl ? "Plural: " + E.displayName(e, d.lang, true) : "Sem plural usual" })); }
           var ex = E.exampleFor(e, d.lang);
           if (ex) { det.appendChild(h("div", { class: "example", text: ex.t })); if (ex.pt) det.appendChild(h("div", { class: "example-pt", text: ex.pt })); }
           if (e.uso) det.appendChild(h("div", { class: "uso" }, [h("b", { text: "Como usar: " }), e.uso]));
@@ -595,7 +584,7 @@
       b.appendChild(h("p", { class: "notice", text: "A gramática do A2 é liberada junto com o nível, depois da prova final do A1." })); return;
     }
     var topics = ((GR[G.lang] || {})[G.lv]) || [];
-    if (!topics.length) b.appendChild(h("p", { class: "notice", text: "Sem tópicos neste nível." }));
+    if (!topics.length) b.appendChild(h("p", { class: "notice", text: "A gramática de " + LANGS[G.lang].name + " ainda não foi escrita." }));
     topics.forEach(function (t, i) {
       var gk = G.lang + G.lv + ":" + t.id, sc = state.grammarDone[gk];
       b.appendChild(h("button", { class: "language-card topic", onclick: function () { G.topic = t; renderGrammar(); window.scrollTo(0, 0); } }, [
@@ -639,7 +628,15 @@
     var b = $("#progressBody"); clear(b);
     var n = state.today.d === E.today() ? state.today.n : 0;
     b.appendChild(h("div", { class: "progress-card" }, [h("small", { text: "Hoje" }), h("h2", { text: n + " / " + state.goal }), h("div", { class: "bar" }, [h("i", { style: "width:" + Math.min(100, pct(n, state.goal)) + "%" })]), h("p", { text: n >= state.goal ? "Meta diária cumprida. Parabéns!" : "palavras praticadas hoje (meta diária)" })]));
-    ["en", "es"].forEach(function (lang) {
+    var days = E.lastDays(state, 7), maxp = Math.max.apply(null, days.map(function (x) { return x.p; }).concat([1]));
+    var hist = h("div", { class: "hist", "aria-label": "Pontos dos últimos 7 dias" }, days.map(function (x) { return h("i", { style: "height:" + Math.max(4, Math.round(x.p / maxp * 100)) + "%", title: x.d + ": " + x.p }); }));
+    var best = Object.keys(state.history).reduce(function (m, k) { return Math.max(m, state.history[k].p); }, 0);
+    b.appendChild(h("div", { class: "progress-card" }, [h("small", { text: "Seus pontos" }), h("h2", { text: fmt(state.points) }),
+      h("p", { text: "Hoje: " + ((state.history[E.today()] || { p: 0 }).p) + " pts · melhor dia: " + best + " pts · limite diário: " + E.DAILY_POINTS_CAP }), hist,
+      h("p", { text: "Pontos: " + E.POINTS_WORD + " por palavra acertada (1ª vez no dia), 50 por aula concluída e 100 por prova aprovada. O Premium não dá pontos." })]));
+    b.appendChild(h("div", { class: "progress-card" }, [h("small", { text: "Ranking e competições" }), h("h3", { text: "Ranking global indisponível" }),
+      h("p", { text: "O ranking entre todos os usuários precisa do servidor Nex, que ainda não está configurado neste app. Seus pontos e histórico já são guardados aqui para participar quando ele for ligado." })]));
+    E.LANG_CODES.forEach(function (lang) {
       ["a1", "a2"].forEach(function (lv) {
         var d = deckOf(lang, lv), unlocked = E.levelUnlocked(state, lang, lv);
         var learned = E.learnedCount(state, d), studied = E.studiedCount(state, d), lp = E.lessonsPassed(state, d.id), lt = E.lessonCount(d);
@@ -657,12 +654,77 @@
     });
   }
 
+
+  /* ---------- tema, perfil e personalização (Premium = só estética) ---------- */
+  function applyTheme() {
+    var t = state.cosmetics.theme || "nex";
+    document.documentElement.setAttribute("data-theme", t);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute("content", t === "claro" ? "#ffffff" : "#0b1f3a");
+  }
+  var SWATCH = { nex: ["#08172b", "#22d3ee"], claro: ["#eef3f8", "#0891b2"], oceano: ["#031c2c", "#2dd4bf"], aurora: ["#0b1630", "#a78bfa"], grafite: ["#121417", "#e2e8f0"] };
+  var FRAME_COLOR = { none: "#25466f", simples: "#22d3ee", ouro: "#f5c542", cristal: "#7ae7f5", cavaleiro: "#c9d6e2" };
+  function avatarEl() {
+    var a = h("div", { class: "avatar frame-" + state.cosmetics.frame });
+    if (state.profile.photo) a.appendChild(h("img", { src: state.profile.photo, alt: "Foto de perfil" }));
+    else a.appendChild(Knight.el("neutral"));
+    return a;
+  }
+  function pickPhoto(file, done) {
+    var fr = new FileReader();
+    fr.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var c = document.createElement("canvas"); c.width = c.height = 128;
+        var sz = Math.min(img.width, img.height);
+        c.getContext("2d").drawImage(img, (img.width - sz) / 2, (img.height - sz) / 2, sz, sz, 0, 0, 128, 128);
+        done(c.toDataURL("image/jpeg", 0.8));
+      };
+      img.onerror = function () { done(""); };
+      img.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  }
+  var PREMIUM_MSG = "Item Premium: a compra ainda não está disponível, pois depende da configuração da loja e do servidor do Nex. O Premium só libera visual e não altera pontos nem ranking.";
+  function renderPersonalize(box) {
+    var msg = h("p", { class: "tip", id: "cosMsg", "aria-live": "polite" });
+    var name = h("input", { class: "inp", type: "text", maxlength: "24", placeholder: "Seu nome no Nex", "aria-label": "Nome de exibição", value: state.profile.name });
+    name.onchange = function () { state.profile.name = name.value.trim().slice(0, 24); save(); };
+    var file = h("input", { type: "file", accept: "image/*", hidden: true });
+    file.onchange = function () {
+      if (!file.files || !file.files[0]) return;
+      pickPhoto(file.files[0], function (data) { if (data) { state.profile.photo = data; save(); renderSettings(); } else msg.textContent = "Não foi possível ler essa imagem."; });
+    };
+    var profile = h("div", { class: "menu-card" }, [h("h3", { text: "Perfil" }), h("p", { text: "A foto fica só neste aparelho." }),
+      h("div", { class: "profile-row" }, [avatarEl(), name]),
+      h("div", { class: "row2" }, [h("button", { class: "primary alt", text: "Escolher foto", onclick: function () { file.click(); } }),
+        h("button", { class: "primary alt", text: "Remover foto", onclick: function () { state.profile.photo = ""; save(); renderSettings(); } })]), file]);
+    box.appendChild(profile);
+
+    var themes = h("div", { class: "cos-grid" });
+    E.THEMES.forEach(function (t) {
+      var ok = E.canUse(state, "theme", t.id), sw = SWATCH[t.id];
+      themes.appendChild(h("button", { class: "cos" + (state.cosmetics.theme === t.id ? " active" : "") + (ok ? "" : " lock"), "aria-pressed": String(state.cosmetics.theme === t.id),
+        onclick: function () { if (!ok) { msg.textContent = PREMIUM_MSG; return; } state.cosmetics.theme = t.id; save(); applyTheme(); renderSettings(); } },
+        [h("span", { class: "sw", style: "background:linear-gradient(135deg," + sw[0] + " 50%," + sw[1] + " 50%)" }), t.nome, h("small", { text: ok ? (t.premium ? "Premium" : "Grátis") : "Premium 🔒" })]));
+    });
+    var frames = h("div", { class: "cos-grid" });
+    E.FRAMES.forEach(function (f) {
+      var ok = E.canUse(state, "frame", f.id);
+      frames.appendChild(h("button", { class: "cos" + (state.cosmetics.frame === f.id ? " active" : "") + (ok ? "" : " lock"), "aria-pressed": String(state.cosmetics.frame === f.id),
+        onclick: function () { if (!ok) { msg.textContent = PREMIUM_MSG; return; } state.cosmetics.frame = f.id; save(); renderSettings(); } },
+        [h("span", { class: "sw frame-" + f.id, style: "background:" + FRAME_COLOR[f.id] }), f.nome, h("small", { text: ok ? (f.premium ? "Premium" : "Grátis") : "Premium 🔒" })]));
+    });
+    box.appendChild(h("div", { class: "menu-card" }, [h("h3", { text: "Cores e temas" }), h("p", { text: "Muda só o visual do app." }), themes]));
+    box.appendChild(h("div", { class: "menu-card" }, [h("h3", { text: "Molduras da foto" }), h("p", { text: "Os itens Premium são apenas estéticos." }), frames, msg]));
+  }
+
   /* ---------- menu ---------- */
   function renderSettings() {
     var box = $("#menuTop"); clear(box);
     var lang = state.lang, lv = state.level[lang];
     var pick = h("div", { class: "flag-pick" });
-    ["en", "es"].forEach(function (l) {
+    E.LANG_CODES.forEach(function (l) {
       var d1 = deckOf(l, "a1");
       pick.appendChild(h("button", { class: "flag-opt" + (l === lang ? " active" : ""), "aria-pressed": String(l === lang), onclick: function () { state.lang = l; save(); renderSettings(); renderHome(); } },
         [flagEl(l, 56), h("span", { text: LANGS[l].short }), h("small", { text: d1.size ? fmt(d1.size) + " palavras no A1" : "A1 em breve" })]));
@@ -687,7 +749,8 @@
       h("button", { class: "shortcut", onclick: function () { show("progress"); } }, [ic('<path d="M5 20V10M12 20V4M19 20v-7"/>'), "Progresso"])
     ]);
     box.appendChild(h("div", { class: "menu-card" }, [h("h3", { text: "Atalhos" }), sc]));
-    var mm = $("#menuMascot"); if (mm && !mm.firstChild) mm.innerHTML = mascotSvg("happy");
+    var mm = $("#menuMascot"); if (mm && !mm.firstChild) Knight.mount(mm, "greet");
+    renderPersonalize(box);
   }
   function bindSettings() {
     $("#backupExport").onclick = function () {
@@ -703,7 +766,7 @@
     };
     $("#resetBtn").onclick = function () {
       if (!window.confirm("Apagar TODO o progresso deste aparelho?")) return;
-      state = E.emptyState(); sdel("hynex_learned"); sdel("hynex_goal"); save(); S = { view: "home" }; $("#backupBox").value = ""; $("#backupMsg").textContent = "Progresso apagado."; renderSettings();
+      state = E.emptyState(); save(); applyTheme(); S = { view: "home" }; $("#backupBox").value = ""; $("#backupMsg").textContent = "Progresso apagado."; renderSettings();
     };
   }
 
@@ -723,12 +786,24 @@
     $("#wordMore").onclick = function () { W.limit += 200; renderWords(); };
     bindSettings();
     $$("[data-flag]").forEach(function (e) { e.classList.add("flagc"); e.innerHTML = FLAG[e.dataset.flag] || ""; });
-    var hm = $("#heroMascot"); hm.innerHTML = mascotSvg("happy"); hm.classList.add("mascot-float");
+    var heroK = Knight.mount($("#heroMascot"), "loading");
+    Knight.mount($("#logoK"), "neutral"); Knight.mount($("#splashK"), "neutral");
+    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var SPLASH_MIN = /[?&]nosplash\b/.test(location.search) ? 0 : (reduce ? 800 : 3300), t0 = Date.now(), bankDone = false;
+    function hideSplash() {
+      var sp = $("#splash");
+      function finish() { if (sp && sp.parentNode) sp.parentNode.removeChild(sp); window.NexReady = true; Knight.set(heroK, "greet"); }
+      if (!sp || sp.classList.contains("off")) return;
+      if (!SPLASH_MIN) { finish(); return; }
+      sp.classList.add("off"); setTimeout(finish, 650);
+    }
+    var spEl = $("#splash"); if (spEl) spEl.onclick = function () { if (bankDone && Date.now() - t0 > 1200) hideSplash(); };
+    applyTheme();
     save();
     renderHome(); renderSettings(); loadLinks();
-    loadBank().then(function () { decks = {}; renderHome(); renderSettings(); if (current === "words") renderWords(); if (current === "lesson" && S.view === "home") renderLessonHome(); window.HXReady = true; });
+    loadBank().then(function () { decks = {}; renderHome(); renderSettings(); if (current === "words") renderWords(); if (current === "lesson" && S.view === "home") renderLessonHome(); bankDone = true; window.NexBank = true; setTimeout(hideSplash, Math.max(0, SPLASH_MIN - (Date.now() - t0))); });
     if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
   }
-  window.HXApp = { loaded: function () { return !!window.HXReady; }, getState: function () { return state; }, deckOf: deckOf, show: show, renderLinks: renderLinks };
+  window.NexApp = { loaded: function () { return !!window.NexReady; }, bankLoaded: function () { return !!window.NexBank; }, migrated: function () { return migrated; }, getState: function () { return state; }, deckOf: deckOf, show: show, renderLinks: renderLinks };
   init();
 })();

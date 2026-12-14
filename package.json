@@ -1,6 +1,6 @@
 {
-  "name": "nex",
-  "version": "0.1",
+  "name": "Nex",
+  "version": "0.1.beta-4",
   "private": true,
   "description": "Nex — professor de idiomas offline (por Nex Studio)",
   "scripts": {

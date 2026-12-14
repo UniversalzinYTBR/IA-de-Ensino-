@@ -4,6 +4,7 @@ Desenvolvido por **Nex Studio**. Inglês britânico, espanhol, francês e italia
 ## O que tem
 - Aulas de 20 palavras, exercícios variados, prova final A1 (libera o A2), gramática em português.
 - **Cavaleiro Nex**: assistente desenhado em código (`js/knight.js`, SVG), com expressões de saudação, explicação, acerto, erro, comemoração e carregamento.
+- Abertura cinematográfica em código (`#splash` em `index.html`/`style.css`).
 - Tema ciano / branco / azul-marinho / cinza-claro (variáveis CSS em `style.css`).
 - Pontos e histórico de desempenho (guardados no aparelho).
 - Personalização: tema claro grátis; temas e molduras Premium (só estética, não mudam pontos nem ranking).

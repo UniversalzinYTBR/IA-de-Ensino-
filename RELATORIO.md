@@ -9,6 +9,9 @@
 - Migração do progresso do app anterior (automática no mesmo navegador; por código de backup no APK).
 - Testes: 11.338 verificações do motor + teste de interface em celular (marca, 7 expressões, temas, bloqueio Premium, moldura, pontos, migração): passando.
 
+## Abertura cinematográfica (nova)
+Feita em código (sem vídeo, sem imagem pesada), no estilo do vídeo enviado: fundo azul-marinho com vinheta, o cavaleiro sobe e aparece, o visor **acende** com um halo ciano que pulsa, "Nex Studio" entra com o texto fechando o espaçamento, empurrão lento de câmera (zoom) e barra fina de carregamento. Dura no mínimo ~3,3 s e só libera o app depois que o banco de palavras carregou; toque na tela para pular (depois de 1,2 s e com o banco pronto); ao sair faz um zoom e some. Usa só transform/opacity (leve para pouca RAM) e respeita "reduzir movimento". O splash nativo do Android (`assets/splash.png`) foi refeito no mesmo visual. Sem trilha sonora (o vídeo enviado tem áudio; não foi incluído).
+
 ## Francês e italiano (novo)
 - 100 palavras reais em cada, todas **completas** (tradução, classe, exemplo próprio com tradução, explicação de uso, plural, gênero e artigo definido). Validador: 100/100 completas, 0 duplicadas.
 - Artigos tratados por idioma: francês le/la/l'/les; italiano il/lo/l'/la/i/gli/le (guardados no banco). Plurais irregulares explícitos (travail → travaux, uomo → uomini…).
